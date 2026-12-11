@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#092c2b" />
+    <meta
+      name="description"
+      content="Orbit 500 puzzle islands, shatter jade idols and keep the golden guardians standing."
+    />
+    <title>Temple Topple</title>
+    <link rel="icon" href="./art/crest.webp" />
+    <script type="module" crossorigin src="./assets/game-O--fiKIT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-DE62xQvG.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-DbO6vj0P.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DNR0hWgt.css">
+  </head>
+  <body data-screen="loading">
+    <canvas
+      id="ocean"
+      tabindex="0"
+      aria-label="Island view. Drag to orbit and click to aim. Use A or D to orbit, T to aim at a visible piece, and 1, 2 or 3 to fire."
+    ></canvas>
+    <div id="vignette"></div>
+    <section id="loading" class="center-layer">
+      <div class="loading-box">
+        <img src="./art/crest.webp" alt="" width="88" height="88" />
+        <h1>Temple Topple</h1>
+        <p id="load-message" role="status">Opening the islands…</p>
+        <button id="reload" hidden>Try again</button>
+      </div>
+    </section>
+
+    <main id="menu" hidden>
+      <div class="menu-copy">
+        <img class="menu-crest" src="./art/crest.webp" alt="" />
+        <h1><img class="title-art" src="./art/title.webp" alt="Temple Topple" /></h1>
+        <p class="tagline">Find a weak point. Bring it down.</p>
+        <img class="divider" src="./art/divider.svg" alt="" />
+        <div class="menu-actions">
+          <button id="play" class="primary">Play level 001</button
+          ><button id="browse">Choose level · 500 available</button
+          ><button id="menu-quality">Quality &amp; sound</button>
+        </div>
+        <div class="menu-record">
+          <span>Best stars <b id="menu-best"></b></span
+          ><span id="menu-record">0 of 500 islands cleared</span>
+        </div>
+        <img class="studio" src="./art/studio.webp" alt="Aumora Studios" />
+      </div>
+    </main>
+
+    <div id="hud" hidden>
+      <div class="hud-top">
+        <div class="island-name">
+          <div class="island-heading">
+            <div>
+              <span id="island-kicker" class="eyebrow"></span>
+              <h1 id="island-title"></h1>
+            </div>
+            <button id="pause" class="square" title="Pause game" aria-label="Pause game">
+              <img src="./art/pause.svg" alt="" />
+            </button>
+          </div>
+          <div id="objectives">
+            <span id="jade-score">◆ <b id="jade-count"></b> jade</span><span id="shots-left"></span>
+          </div>
+          <div id="shot-par"></div>
+          <div id="gold-score" hidden>Protect the gold · <b id="gold-count"></b> safe</div>
+        </div>
+      </div>
+      <p id="impact-notice" aria-live="polite"></p>
+      <section class="dock" aria-label="Aiming and ammunition">
+        <div class="dock-caption">
+          <span id="aim-label">Tap a weak point to aim</span
+          ><button id="hint-button" aria-expanded="false" aria-controls="hint-text">Hint</button>
+        </div>
+        <p id="hint-text" hidden></p>
+        <div id="ammo">
+          <button data-shot="boulder" aria-label="Fire boulder">
+            <img src="./art/boulder.svg" alt="" /><span>Boulder</span><b>0</b><kbd>1</kbd>
+          </button>
+          <button data-shot="ember" aria-label="Fire ember">
+            <img src="./art/ember.svg" alt="" /><span>Ember</span><b>0</b><kbd>2</kbd>
+          </button>
+          <button data-shot="iron" aria-label="Fire iron">
+            <img src="./art/iron.svg" alt="" /><span>Iron</span><b>0</b><kbd>3</kbd>
+          </button>
+        </div>
+        <p class="control-note">
+          <span class="desktop-controls"
+            >Drag or A/D to orbit · Click to aim · 1/2/3 to fire · R to retry</span
+          ><span class="touch-controls">Swipe to orbit · Tap to aim · Ammo to fire</span>
+        </p>
+      </section>
+    </div>
+
+    <section id="atlas" class="center-layer scrim" hidden aria-labelledby="atlas-title">
+      <div class="panel atlas-panel">
+        <img class="divider" src="./art/divider.svg" alt="" />
+        <header class="panel-head">
+          <h2 id="atlas-title">Choose your island</h2>
+          <button id="atlas-back" class="square close" aria-label="Back">×</button>
+        </header>
+        <div class="realms" aria-label="Realm">
+          <button data-realm="0">Jade Coast<small>001–100</small></button
+          ><button data-realm="1">Sunstone Isles<small>101–200</small></button
+          ><button data-realm="2">Amethyst Reach<small>201–300</small></button
+          ><button data-realm="3">Pearl Atolls<small>301–400</small></button
+          ><button data-realm="4">Solstice Spires<small>401–500</small></button>
+        </div>
+        <div class="chapter-controls">
+          <button class="square" id="prev-chapter" aria-label="Previous chapter">‹</button
+          ><label
+            ><span class="sr">Chapter</span
+            ><select id="chapter"></select></label
+          ><button class="square" id="next-chapter" aria-label="Next chapter">›</button>
+        </div>
+        <div class="island-grid" id="island-grid"></div>
+      </div>
+    </section>
+
+    <section id="pause-panel" class="center-layer scrim" hidden aria-labelledby="pause-title">
+      <div class="panel small-panel">
+        <img class="panel-crest" src="./art/crest.webp" alt="" /><span
+          class="eyebrow"
+          id="pause-island"
+        ></span>
+        <h2 id="pause-title">Paused</h2>
+        <p class="instructions">
+          Drag to orbit. Tap a piece to aim, then fire an ammo button. Shatter every jade idol. Keep
+          gold standing.
+        </p>
+        <p class="keys">
+          <kbd>A</kbd> <kbd>D</kbd> orbit &nbsp; <kbd>T</kbd> aim &nbsp; <kbd>1</kbd> <kbd>2</kbd>
+          <kbd>3</kbd> fire &nbsp; <kbd>R</kbd> retry
+        </p>
+        <div class="dialog-actions">
+          <button id="resume" class="primary">Resume</button
+          ><button id="retry">Restart island</button><button id="pause-browse">Choose level</button
+          ><button id="home">Main menu</button
+          ><button id="pause-quality">Quality &amp; sound</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="center-layer scrim" hidden aria-labelledby="result-title">
+      <div class="panel small-panel">
+        <img class="divider" src="./art/divider.svg" alt="" /><span
+          class="eyebrow"
+          id="result-island"
+        ></span>
+        <h2 id="result-title"></h2>
+        <div class="result-stars" id="result-stars" aria-label="Stars"></div>
+        <p id="result-detail"></p>
+        <p id="result-par"></p>
+        <div class="dialog-actions">
+          <button id="result-main" class="primary"></button><button id="again">Play again</button
+          ><button id="result-browse">Choose level</button
+          ><button id="result-home">Main menu</button>
+        </div>
+      </div>
+    </section>
+    <section id="settings" class="center-layer scrim" hidden aria-labelledby="settings-title">
+      <div class="panel settings-panel">
+        <img class="divider" src="./art/divider.svg" alt="" />
+        <h2 id="settings-title">Quality &amp; sound</h2>
+        <div class="settings-grid">
+          <label
+            >Preset<select id="quality-preset">
+              <option>Low</option>
+              <option>Balanced</option>
+              <option>High</option>
+              <option disabled>Custom</option>
+            </select></label
+          >
+          <label
+            >3D resolution<select data-quality="resolution">
+              <option value=".5">50%</option>
+              <option value=".6">60%</option>
+              <option value=".8">80%</option>
+              <option value="1">100%</option>
+            </select></label
+          >
+          <label
+            >Texture detail<select data-quality="textures">
+              <option value="256">256 px</option>
+              <option value="512">512 px</option>
+              <option value="1024">Full · 1024 px</option>
+            </select></label
+          >
+          <label
+            >Impact effects<select data-quality="effects">
+              <option value="0">Low</option>
+              <option value="1">Medium</option>
+              <option value="2">High</option>
+            </select></label
+          >
+          <label
+            >Shadows<select data-quality="shadows">
+              <option value="0">Off</option>
+              <option value="1">Low</option>
+              <option value="2">High</option>
+            </select></label
+          >
+          <label
+            >Water &amp; sky<select data-quality="environment">
+              <option value="0">Simple</option>
+              <option value="1">Balanced</option>
+              <option value="2">Detailed</option>
+            </select></label
+          >
+          <label
+            >Smooth edges<select data-quality="aa">
+              <option value="0">Off</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select></label
+          >
+          <label
+            >Frame limit<select data-quality="fps">
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select></label
+          >
+        </div>
+        <label class="volume"
+          >Sound volume <output id="volume-value" for="volume"></output
+          ><input id="volume" type="range" min="0" max="100" step="5"
+        /></label>
+        <div class="settings-actions">
+          <button id="device-check">Run device check</button
+          ><button id="settings-back" class="primary">Done</button>
+        </div>
+      </div>
+    </section>
+    <section id="benchmark" class="center-layer scrim" hidden aria-labelledby="bench-title">
+      <div class="panel small-panel">
+        <img class="divider" src="./art/divider.svg" alt="" />
+        <h2 id="bench-title">Finding your fit</h2>
+        <p>Checking the island’s frame rate on this device.</p>
+        <progress id="bench-progress" max="36" value="0"></progress
+        ><button id="skip-check">Use safe settings</button>
+      </div>
+    </section>
+    <button
+      id="sound"
+      class="sound-button square"
+      hidden
+      aria-label="Mute sound"
+      aria-pressed="false"
+      title="Toggle sound"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+          <path class="mute-cross" d="m16 9 5 6m0-6-5 6" />
+        </g>
+      </svg>
+    </button>
+    <div id="save-notice" role="status" hidden></div>
+  </body>
+</html>

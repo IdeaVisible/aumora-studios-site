@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "spotlights": [
+    {
+      "slug": "scrap-astra",
+      "lines": [
+        "Scrap Astra",
+        "Battle"
+      ],
+      "image": "/covers/scrap-astra-arcade.webp",
+      "summary": "Salvage wreckage. Battle the Wardens. Take on the galaxy."
+    },
+    {
+      "slug": "clankers-incoming",
+      "lines": [
+        "Clankers",
+        "Incoming!"
+      ],
+      "image": "/covers/clankers-incoming-arcade.webp",
+      "summary": "Build your defenses and hold the line against an army of clanking machines."
+    },
+    {
+      "slug": "vroompew",
+      "lines": [
+        "Pew Pew",
+        "Vroom Vroom"
+      ],
+      "image": "/covers/vroompew-arcade.webp",
+      "summary": "Floor it through three biomes. Collect salvage, upgrade your ride, and take on twelve bosses."
+    },
+    {
+      "slug": "temple-topple",
+      "lines": [
+        "Temple",
+        "Topple"
+      ],
+      "image": "/covers/temple-topple-arcade.webp",
+      "summary": "Shatter jade idols and protect the golden guardians across 500 puzzle islands."
+    }
+  ],
+  "games": [
+    {
+      "slug": "clankers-incoming",
+      "title": "Clankers Incoming!",
+      "description": "Defend the settlement through 20 sectors and 400 waves. Fit new defenses and break the repair escorts on the road to Crown Reactor.",
+      "status": "prototype",
+      "cover": "/covers/clankers-incoming.webp",
+      "poster": "/covers/clankers-incoming-tile.webp",
+      "genre": "Tower defense",
+      "addedOn": "2026-11-19",
+      "landscape": "/covers/clankers-incoming-arcade.webp"
+    },
+    {
+      "slug": "morticulture",
+      "title": "Morticulture",
+      "description": "Possess creatures and raise a covenant across ten botanical strongholds. Gather seals, open the rootlocks and escape with each ritual seed. Keyboard and mouse.",
+      "status": "prototype",
+      "cover": "/covers/morticulture.webp",
+      "poster": "/covers/morticulture-tile.webp",
+      "genre": "First-person action",
+      "addedOn": "2026-11-22",
+      "landscape": "/covers/morticulture-arcade.webp"
+    },
+    {
+      "slug": "ninjury",
+      "title": "Ninjury",
+      "description": "Wall-jump and flip through 20 rooftop districts. Dodge steam vents, arc gates and sweep rotors on the six-tier climb to Eclipse Crown.",
+      "status": "prototype",
+      "cover": "/covers/ninjury.webp",
+      "poster": "/covers/ninjury-tile.webp",
+      "genre": "Action platformer",
+      "addedOn": "2026-11-21",
+      "landscape": "/covers/ninjury-arcade.webp"
+    },
+    {
+      "slug": "obsoleap",
+      "title": "Obsoleap",
+      "description": "Guide Pip through five factory zones and 100 trap-filled rooms, from the scrap intake to Orbital Dispatch.",
+      "status": "prototype",
+      "cover": "/covers/obsoleap.webp",
+      "poster": "/covers/obsoleap-tile.webp",
+      "genre": "Action platformer",
+      "addedOn": "2026-11-22",
+      "landscape": "/covers/obsoleap-arcade.webp"
+    },
+    {
+      "slug": "vroompew",
+      "title": "Pew Pew Vroom Vroom",
+      "description": "Three biomes. Twelve bosses. An endless road of upgrades, salvage and daily challenges.",
+      "status": "prototype",
+      "cover": "/covers/vroompew-poster.webp",
+      "poster": "/covers/vroompew-tile.webp",
+      "genre": "Driving",
+      "addedOn": "2026-11-17",
+      "landscape": "/covers/vroompew-arcade.webp"
+    },
+    {
+      "slug": "reflesh",
+      "title": "ReFlesh",
+      "description": "Swing through twenty reclamation sites, from flooded alder woods and chalk sea cliffs to the Blackstar Array.",
+      "status": "prototype",
+      "cover": "/covers/reflesh.webp",
+      "poster": "/covers/reflesh-tile.webp",
+      "genre": "Action platformer",
+      "addedOn": "2026-11-19",
+      "landscape": "/covers/reflesh-arcade.webp"
+    },
+    {
+      "slug": "scrap-astra",
+      "title": "Scrap Astra Battle",
+      "description": "Salvage wreckage and defeat Wardens across ten paths, 100 levels and 1,000 waves.",
+      "status": "prototype",
+      "cover": "/covers/scrap-astra.webp",
+      "poster": "/covers/scrap-astra-tile.webp",
+      "genre": "Space shooter",
+      "addedOn": "2026-11-15",
+      "artwork": {
+        "background": "/games/scrap-astra/art/sector-1.webp",
+        "foreground": "/games/scrap-astra/art/player.webp",
+        "logo": "/games/scrap-astra/art/logo.webp"
+      },
+      "landscape": "/covers/scrap-astra-arcade.webp"
+    },
+    {
+      "slug": "temple-topple",
+      "title": "Temple Topple",
+      "description": "Shatter jade idols and protect the golden guardians across 500 puzzle islands in five realms.",
+      "status": "prototype",
+      "cover": "/covers/temple-topple.webp",
+      "poster": "/covers/temple-topple-tile.webp",
+      "genre": "Physics puzzle",
+      "addedOn": "2026-11-19",
+      "landscape": "/covers/temple-topple-arcade.webp"
+    },
+    {
+      "slug": "xeno-bellum-auto",
+      "title": "Xeno Bellum Auto",
+      "description": "Evolve a brood through ten sectors and 100 encounters. Choose Easy, Normal or Hard and face the First Hive’s Empress.",
+      "status": "prototype",
+      "cover": "/covers/xeno-bellum-auto.webp",
+      "poster": "/covers/xeno-bellum-auto-tile.webp",
+      "genre": "Autobattler",
+      "addedOn": "2026-11-21",
+      "landscape": "/covers/xeno-bellum-auto-arcade.webp"
+    }
+  ],
+  "quickPicks": [
+    "morticulture",
+    "clankers-incoming",
+    "ninjury",
+    "scrap-astra"
+  ],
+  "posterOrder": [
+    "ninjury",
+    "clankers-incoming",
+    "obsoleap",
+    "vroompew",
+    "reflesh",
+    "xeno-bellum-auto",
+    "scrap-astra",
+    "temple-topple",
+    "morticulture"
+  ],
+  "promotion": {
+    "slug": "temple-topple",
+    "tagline": "Take a break. Break a temple.",
+    "summary": "Shatter jade idols. Protect the golden guardians. Find your next puzzle."
+  }
+}

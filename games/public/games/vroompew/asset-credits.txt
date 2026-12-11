@@ -1,0 +1,6 @@
+Pew Pew Vroom Vroom — Aumora Studios
+PW-07 Dust Runner, PW Dustline models and textures, the studio branding, wordmark, illustrated scrapyard and wreck, frames, currency and control icons are from Aumora Studios' Godot game.
+Web horizons and equipment illustrations are Aumora Studios artwork.
+Oxanium and Barlow Condensed are licensed under the SIL Open Font License 1.1. See fonts/OFL.txt and fonts/Barlow-OFL.txt.
+Three.js is MIT licensed. See third-party-notices.txt.
+Audio credits and CC0 source notices are in audio/credits.txt and audio/Combat-SFX-Credits.txt.

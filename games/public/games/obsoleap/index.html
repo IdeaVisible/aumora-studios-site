@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24171e"><title>Obsoleap — Decommissioning Zone</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23251921'/%3E%3Cpath d='M10 6h28v7H27v5h11v8H10v-8h11v-5H10zM9 37h30v5H9z' fill='%23ffbf56'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/decommission.webp"><link rel="preload" as="image" href="assets/obsoleap-logo.webp">
+<link rel="stylesheet" href="style.css"></head>
+<body><main id="stage" data-mode="title" aria-label="Obsoleap factory platformer">
+<div id="backdrop" aria-hidden="true"></div>
+<canvas id="game" width="1400" height="630" tabindex="0" aria-label="Pip in the Decommissioning Zone"></canvas>
+<div class="hud"><div class="zone-plate"><span class="stripe-mark" aria-hidden="true"></span><h1><strong id="zoneName">Decommissioning Zone</strong> <span>–</span> <b id="level">1</b></h1></div>
+<div class="right-hud"><div class="readouts"><span title="Rebuilds" aria-label="Rebuilds"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 2 5M3 6v6h6"/></svg><b id="deaths">0</b></span><i></i><span title="Attempt time" aria-label="Attempt time"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.2"/><path d="M9 3h6m-3 0v3m0 4v4l3 2"/></svg><b id="clock">0:00</b></span></div>
+<button id="debug" class="debug-link" type="button" aria-haspopup="dialog" aria-controls="levelSelect" hidden>Rooms</button>
+<button id="help" aria-label="Help and pause" title="Help and pause (?)">?</button></div></div>
+<section id="titleScreen" aria-label="Obsoleap title screen"><div class="launch">
+<img src="assets/obsoleap-logo.webp" class="wordmark" alt="Obsoleap" fetchpriority="high">
+<button id="begin" class="action" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 20 12 6 21z"/></svg><span>Begin escape</span><kbd>Enter</kbd></button>
+</div></section>
+<div id="touch" aria-label="Touch controls"><div><button class="pad" data-key="left" aria-label="Move left">◀</button><button class="pad" data-key="right" aria-label="Move right">▶</button></div><button class="pad leap" data-key="jump" aria-label="Jump">Jump <span>↑</span></button></div>
+<div id="veil" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+<div class="panel-bar"></div><div class="panel-body"><div class="panel-zone" id="panelZone"></div><h2 id="dialogTitle"></h2>
+<p id="dialogText"></p><div id="manual" hidden><dl><div><dt>Roll</dt><dd><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dd></div><div><dt>Jump</dt><dd><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></dd></div><div><dt>Scrap unit</dt><dd><kbd>R</kbd></dd></div></dl><p>Steer in midair. On touchscreens, hold a direction with one thumb and jump with the other.</p><p>A lift marked <b>1 TRIP</b> leaves once. If you miss it, scrap your unit for a fresh run.</p><button id="sound" class="setting">Sound on</button> <button id="scrapUnit" class="setting">Scrap unit</button></div>
+<button id="accept" class="action"></button>
+<button id="panelDebug" class="debug-link" type="button" aria-haspopup="dialog" aria-controls="levelSelect" hidden>Rooms</button></div></section></div>
+<dialog id="levelSelect" class="panel" aria-labelledby="selectTitle" aria-describedby="selectNote">
+<div class="panel-bar"></div><div class="panel-body">
+<div class="panel-zone">Factory floor plan</div>
+<h2 id="selectTitle">Level select</h2>
+<button id="closeSelect" type="button" aria-label="Close level select">×</button>
+<p id="selectNote">Practice any room. Your campaign checkpoint stays saved.</p>
+<div id="roomButtons"></div>
+<button id="returnToSave" class="setting" type="button" hidden>Return to saved level</button>
+</div></dialog>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+</main>
+<script defer src="assets/arcade-saves-client.js"></script><script defer src="campaign.js"></script><script defer src="workshop.js"></script><script defer src="zone-art.js"></script><script defer src="robot.js"></script><script defer src="door-collapse.js"></script><script defer src="factory.js"></script><script defer src="hazard-art.js"></script><script defer src="obsoleap.js"></script>
+</body></html>

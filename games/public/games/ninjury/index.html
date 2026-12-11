@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181629">
+  <title>Ninjury — Neon District</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/ninjury-icon.png?v=13">
+  <link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+  <main id="cabinet" aria-label="Ninjury">
+    <header class="console-head">
+      <div class="brand"><img class="brand-crest" src="assets/ninjury-crest.webp?v=13" width="448" height="291" alt=""><strong>Nin<em>jury</em></strong></div>
+      <div class="marquee-inlay" aria-hidden="true"></div>
+      <nav class="tools" aria-label="Game controls">
+        <button id="chooseLevel" aria-label="Choose level" aria-haspopup="dialog"><small id="levelNumber">LEVEL 01 / 20</small><b id="levelName">Neon District</b><i class="selector-arrow" aria-hidden="true"></i></button>
+        <button id="pauseBtn" aria-label="Pause" title="Pause (P)"><i class="pause-icon" aria-hidden="true"></i></button>
+        <button id="help" aria-label="How to play" aria-haspopup="dialog" title="How to play">?</button>
+      </nav>
+    </header>
+    <div class="playfield">
+    <section id="districtTitle" aria-label="Main menu"><div><img src="assets/ninjury-crest.webp" alt=""><h1>Ninjury</h1><button class="primary" id="menuRun" disabled>Start run</button><button id="menuDistricts" disabled>Level select</button></div></section>
+    <div id="game" tabindex="0" role="application" aria-label="Ninjury parkour course. Open How to play for controls."></div>
+    <div class="hud">
+      <div class="readouts">
+        <div id="healthPanel" class="vitals">
+          <img class="portrait" src="assets/hud-shinobi.webp?v=10" alt="">
+          <div class="vital-plate">
+            <div class="health-row"><span id="healthLabel" class="health-label">Vitality</span><span class="health-value"><b id="hp">100</b><small>/100</small></span></div>
+            <div class="katana"><i class="hilt" aria-hidden="true"></i><div id="healthMeter" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="blade-channel"><i id="hpTrail"></i><i id="hpFill"></i></div></div></div>
+          </div>
+          <span id="bleedState" hidden></span>
+        </div>
+        <div class="injury-plate"><canvas id="injuryMap" width="128" height="176" role="img" aria-label="All body parts attached."></canvas></div>
+        <div class="shard-counter" aria-label="Collected shards"><i aria-hidden="true"></i><span id="shards">0</span></div>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <div class="touch" id="touchControls" aria-label="Touch controls" hidden>
+      <div id="joypad" aria-hidden="true"><i></i></div>
+      <button type="button" id="touchJump"><i aria-hidden="true"></i>Jump</button>
+    </div>
+    <section id="stateLayer" hidden aria-labelledby="stateTitle">
+      <div class="panel">
+        <h1 id="stateTitle">Paused</h1>
+        <p id="stateText"></p>
+        <dl class="run-stats" id="runStats"><div><dt>Time</dt><dd id="time"></dd></div><div><dt>Best</dt><dd id="best"></dd></div><div><dt>Checkpoint</dt><dd id="cpNumber"></dd></div></dl>
+        <button class="primary" id="stateAction">Resume run</button>
+        <div id="options" class="options">
+          <button id="restart">Retry checkpoint</button><button id="newRun">Restart course</button>
+          <button id="toTitle">Main menu</button><button id="audio">Mute audio</button><button id="full">Fullscreen</button>
+        </div>
+      </div>
+    </section>
+    </div>
+    <footer class="run-strip">
+      <div class="route-readout"><span>Route</span><div class="route-meter" aria-hidden="true"><i id="routeFill"></i></div><b id="routeValue">0%</b></div>
+      <div><span>Checkpoint</span><b id="liveCheckpoint">0 / 9</b></div>
+      <div class="live-time"><span>Time</span><b id="liveTime">00:00</b></div>
+    </footer>
+    <dialog id="levelMenu" class="panel" aria-labelledby="levelsTitle">
+      <header><h2 id="levelsTitle">Choose level</h2><form method="dialog"><button class="close-menu" aria-label="Close level selection">×</button></form></header>
+      <div id="levelList"></div>
+    </dialog>
+    <dialog id="guide" class="panel" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">Controls</h2>
+      <dl class="bindings">
+        <div><dt>Run left / right</dt><dd><span class="keys">Hold <kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></span><span class="touch-key">Drag on the left to steer</span></dd></div>
+        <div><dt>Stop</dt><dd><span class="keys">Release, or press <kbd>S</kbd> / <kbd>↓</kbd></span><span class="touch-key">Release the stick</span></dd></div>
+        <div><dt>Jump</dt><dd><span class="keys"><kbd>Space</kbd>, <kbd>W</kbd> or <kbd>↑</kbd></span><span class="touch-key">Tap Jump on the right</span></dd></div>
+        <div><dt>Double jump + flip</dt><dd>Jump again in midair</dd></div>
+        <div><dt>Wall kick</dt><dd>Jump against a wall</dd></div>
+        <div class="keys"><dt>Manual flip</dt><dd><kbd>F</kbd> in midair</dd></div>
+        <div class="keys"><dt>Pause / retry</dt><dd><kbd>P</kbd> / <kbd>R</kbd></dd></div>
+      </dl>
+      <p>Brake to ride a lift or shuttle. Jump on a green spring pad for extra height. Amber ledges crack underfoot. When a shaft flashes, wall-kick up before it closes.</p>
+      <p>Bleeding costs 2 health per second. Below 50 health, you move 30% slower. Reach a teal checkpoint to stop the bleeding and restore your limbs and speed.</p>
+      <form method="dialog"><button class="primary" id="guideDone" autofocus>Got it</button></form>
+    </dialog>
+  </main>
+  <noscript>This game needs JavaScript enabled.</noscript>
+  <script src="vendor/phaser.min.js"></script>
+  <script src="vendor/arcade-saves-client.js?v=1"></script>
+  <script src="src/rig.js?v=16"></script><script src="src/district.js?v=17"></script><script src="src/scenery.js?v=14"></script><script src="src/platforms.js?v=8"></script><script src="src/pits.js?v=11"></script><script src="src/upper-districts.js"></script><script src="src/levels.js?v=20"></script><script src="src/camera.js?v=11"></script>
+  <script src="src/launchers.js?v=13"></script><script src="src/blood.js?v=15"></script><script src="src/save.js?v=1"></script><script src="src/game.js?v=19"></script><script src="src/injury-map.js?v=13"></script><script src="src/ui.js?v=20"></script>
+</body>
+</html>
+

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#24211c" />
+    <title>Clankers Incoming!</title>
+    <link rel="icon" href="./art/tower/scrap.webp" />
+    <script type="module" crossorigin src="./assets/game-DDM37Q5K.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-4sYKQqi2.js">
+    <link rel="stylesheet" crossorigin href="./assets/game-C0nkB8t1.css">
+  </head>
+  <body>
+    <main id="console" aria-label="Clankers Incoming! settlement defense">
+      <header class="head iron">
+        <div class="brand"><img src="./art/ui/wordmark.webp" alt="Clankers Incoming!" /></div>
+        <div class="instruments">
+          <div class="gauge wave-gauge">
+            <div class="readout">
+              <span class="legend">Wave</span><strong id="wave">01 <small>/ 20</small></strong>
+            </div>
+            <div class="wave-ticks" id="wave-ticks" aria-hidden="true"></div>
+          </div>
+          <div class="gauge hull-gauge">
+            <div class="readout">
+              <span class="legend">Hull</span><strong id="hull">120 <small>/ 120</small></strong>
+            </div>
+            <div class="hull-track"><i id="hull-bar"></i></div>
+          </div>
+        </div>
+        <div class="wallet">
+          <img src="./art/tower/scrap.webp" alt="" />
+          <div>
+            <span class="legend" id="scrap-label">Banked scrap</span><strong id="scrap">0</strong>
+          </div>
+        </div>
+        <nav aria-label="Field controls">
+          <button
+            type="button"
+            class="icon-button"
+            id="guide"
+            title="Field guide"
+            aria-label="Field guide"
+          >
+            <i class="book-icon"></i></button
+          ><button
+            type="button"
+            class="icon-button"
+            id="pause"
+            title="Pause [P]"
+            aria-label="Pause defense"
+            disabled
+          >
+            <i class="pause-icon"></i>
+          </button>
+        </nav>
+      </header>
+      <section class="arena" aria-label="The Dustyard battlefield">
+        <div id="game"></div>
+        <div class="rim" aria-hidden="true"></div>
+        <button class="location" id="campaign" type="button" aria-label="Sector map">
+          <span class="location-rule"></span>
+          <span class="location-text"
+            ><span id="sector-id">Sector map · 01</span
+            ><strong id="sector-name">The Dustyard</strong></span
+          >
+        </button>
+        <div class="field-state" id="field-state">Perimeter watch</div>
+        <div class="boss-readout" id="boss-readout" hidden>
+          <span id="boss-name">Foundry Warden</span>
+          <div><i id="boss-bar"></i></div>
+          <div id="boss-shield-track" hidden><i id="boss-shield"></i></div>
+          <small id="boss-order"></small>
+        </div>
+        <div class="tower-meter">
+          <div>
+            <span>Tower <b id="tower-level">Lv 1</b></span
+            ><small id="tower-xp">0 / 30 XP</small>
+          </div>
+          <progress id="xp-bar" max="30" value="0" aria-label="Tower level progress"></progress>
+        </div>
+        <div class="field-call" id="field-call" role="status"></div>
+      </section>
+      <footer class="deck iron">
+        <div class="station">
+          <div class="station-head">
+            <i class="status-lamp"></i><span id="station-label">Watch station</span>
+          </div>
+          <strong id="station-value">Perimeter quiet</strong
+          ><button type="button" id="rack-control" class="text-button" data-action="blueprints">
+            Blueprints
+          </button>
+        </div>
+        <div class="power-bank" id="power-bank" aria-label="Tower abilities"></div>
+        <div class="action-bay">
+          <button type="button" id="command" class="primary">Start defense</button
+          ><span id="command-note">Defend the last settlement</span>
+        </div>
+      </footer>
+    </main>
+    <div id="modal-layer" hidden>
+      <section
+        id="dialog"
+        class="panel iron"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="loading" role="status">
+      <img src="./art/ui/wordmark.webp" alt="Clankers Incoming!" /><span id="loading-text"
+        >Opening the blast doors…</span
+      >
+    </div>
+  </body>
+</html>

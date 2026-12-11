@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="icon" href="./brand/icon-192.webp" type="image/webp" />
+    <meta name="theme-color" content="#18120f" />
+    <meta
+      name="description"
+      content="One wheel. Four lanes. Run, dodge and blast through the Rust Belt."
+    />
+    <title>Pew Pew Vroom Vroom · Aumora Studios</title>
+    <script type="module" crossorigin src="./assets/game-DC0Bb9dJ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-CL4uX4zC.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-D3NMJY_z.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-DZzfbApG.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-ObLMch81.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas
+        id="world"
+        tabindex="0"
+        aria-label="Four-lane wasteland runner. A and D move, Space jumps, tap a target to lock on."
+      ></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="loading" class="loading-screen" role="status" aria-label="Aumora Studios">
+        <img class="splash-logo" src="./brand/aumora-studios.webp" alt="Aumora Studios" />
+      </div>
+      <div id="arming" class="loading-screen" role="status" hidden>
+        <img class="arming-logo" src="./ui/title-logo.webp" alt="Pew Pew Vroom Vroom" />
+        <p>LOADING THE ROAD…</p>
+        <div class="loading-track"><i></i></div>
+      </div>
+      <main id="menu" hidden>
+        <div class="menu-shell">
+          <h1>
+            <img
+              class="title-logo"
+              src="./ui/title-logo.webp"
+              width="1024"
+              height="341"
+              alt="Pew Pew Vroom Vroom"
+            />
+          </h1>
+          <section class="menu-actions metal-panel" aria-label="Main menu controls">
+            <div class="records">
+              <div class="record-best">BEST <strong id="best">0 m</strong></div>
+              <div class="wallet" aria-label="Banked salvage">
+                <span title="Scrap"><span data-icon="scrap"></span><b id="bank">0</b></span>
+                <span title="Parts"><span data-icon="parts"></span><b id="parts-bank">0</b></span>
+                <span title="Cores"><span data-icon="core"></span><b id="core-bank">0</b></span>
+              </div>
+            </div>
+            <button id="start" class="primary"><span id="start-label">NEW RUN</span></button>
+            <div class="menu-utilities">
+              <button id="tune">WORKSHOP</button><button id="checkpoints">CHECKPOINTS</button>
+              <button id="settings">SETTINGS</button><button id="how">HOW TO PLAY</button>
+              <button id="new-run" hidden>NEW RUN</button>
+            </div>
+            <p id="save-notice" class="save-notice" role="status"></p>
+          </section>
+          <footer class="menu-release" data-release>
+            <span title="Web interface based on Godot 1.14">WEB · 1.14</span>
+            <button id="daily-rewards">DAILY REWARDS</button>
+            <span class="menu-score" title="Lifetime score"><b id="lifetime-score">0</b> PTS</span>
+            <img src="./brand/studio-mark.webp" alt="Aumora Studios" width="32" height="28" />
+          </footer>
+        </div>
+      </main>
+      <section id="hud" hidden aria-label="Run status">
+        <div class="hud-top">
+          <div class="hull-block" aria-label="Hull">
+            <div class="hull-readout">
+              <img src="./ui/frames/hull_shield.svg" alt="" /><b>HULL</b
+              ><strong id="health">100 / 100</strong>
+            </div>
+            <div class="hull-track"><i id="hull-bar"></i></div>
+          </div>
+          <div class="hud-tools">
+            <div class="distance-block" aria-label="Distance">
+              <strong><span id="distance">0</span> <em id="distance-unit">m</em></strong>
+              <span id="sector-label"></span>
+              <div class="route-bar"><i id="route"></i></div>
+            </div>
+            <div class="run-wallet" aria-label="Run currencies">
+              <span title="Scrap collected"
+                ><span data-icon="scrap"></span><b id="gears">0</b></span
+              >
+              <span title="Cores collected"
+                ><span data-icon="core"></span><b id="run-cores">0</b></span
+              >
+            </div>
+            <button
+              id="shield-control"
+              class="tool-button"
+              data-control="shield"
+              data-state="ready"
+              aria-label="Energy shield ready"
+              title="Activate energy shield"
+            >
+              <img src="./ui/frames/energy_shield.svg" alt="" />
+              <strong id="shield-status">READY</strong>
+            </button>
+            <button id="hud-how" class="tool-button" aria-label="How to play">?</button>
+            <button id="pause" class="tool-button" aria-label="Pause run">Ⅱ</button>
+          </div>
+          <div id="boss-status" class="boss-panel panel" hidden>
+            <strong id="boss-name">RIVET MARAUDER</strong>
+            <p id="boss-instruction">BREAK A HARDPOINT</p>
+            <div
+              id="boss-health"
+              role="meter"
+              aria-label="Boss health"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+            >
+              <i id="boss-bar"></i><i id="boss-parts-bar"></i>
+            </div>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div id="run-banner" role="status" hidden></div>
+          <div id="lock-status" hidden>TARGET LOCKED</div>
+          <div class="xp-row">
+            <b id="run-level">LV 01</b>
+            <div class="xp-track" aria-label="Run experience"><i id="xp-bar"></i></div>
+          </div>
+        </div>
+        <div id="reticle" hidden aria-hidden="true"></div>
+        <div id="target-health-bars" hidden aria-hidden="true"></div>
+        <div id="hit-flash" aria-hidden="true"></div>
+        <div class="run-controls">
+          <div class="steering">
+            <button
+              class="secondary"
+              data-control="left"
+              aria-label="Move left"
+              data-icon="left"
+            ></button
+            ><button
+              class="secondary"
+              data-control="jump"
+              aria-label="Jump"
+              data-icon="jump"
+            ></button
+            ><button
+              class="secondary"
+              data-control="right"
+              aria-label="Move right"
+              data-icon="right"
+            ></button>
+          </div>
+          <button
+            data-control="clear"
+            class="target-button primary"
+            aria-label="Clear lock"
+            title="Clear current lock"
+            data-icon="clear"
+          ></button>
+        </div>
+      </section>
+      <div id="modal" class="modal" hidden>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <h2 id="modal-title">PAUSED</h2>
+          <div id="workshop-stage" hidden>
+            <div id="workshop-wallet"></div>
+            <aside id="garage-preview" class="garage-preview" aria-label="Robot display">
+              <canvas id="garage-canvas" aria-label="Live 3D robot"></canvas>
+              <span id="garage-status" role="status">Loading robot…</span>
+            </aside>
+            <nav class="workshop-tabs" aria-label="Workshop">
+              <button id="loadout-tab">LOADOUT</button><button id="upgrades-tab">UPGRADES</button
+              ><button id="paint-tab">CUSTOMISE</button>
+            </nav>
+          </div>
+          <div id="modal-content"></div>
+          <div id="modal-buttons"></div>
+        </section>
+      </div>
+      <div id="performance" hidden aria-hidden="true">
+        <span id="fps">—</span><span id="draws">—</span>
+      </div>
+    </div>
+  </body>
+</html>

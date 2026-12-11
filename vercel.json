@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p .studio-output && cp -R assets .studio-output/ && cp *.html .studio-output/",
+  "installCommand": "",
+  "outputDirectory": ".studio-output",
+  "redirects": [
+    {
+      "source": "/games",
+      "destination": "https://games.aumorastudios.com/",
+      "permanent": false
+    }
+  ]
+}

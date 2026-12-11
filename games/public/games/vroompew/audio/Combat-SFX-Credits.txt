@@ -1,0 +1,44 @@
+Pew Pew Vroom Vroom combat sound sources
+
+These assets are released under CC0 1.0. Attribution is optional.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Player gunfire
+Close and outdoor AK-47 recordings by ninebilly and Félix Blume, CC0 1.0
+The starter Scrap Blaster uses one close report and three outdoor takes.
+https://freesound.org/people/ninebilly/sounds/520934/
+https://freesound.org/people/felix.blume/sounds/136399/
+
+Magnum Research Desert Eagle by areniporgen, CC0 1.0
+Outdoor stereo pistol shot used in the Scatter Blaster and Arc Cannon.
+https://freesound.org/people/areniporgen/sounds/712310/
+
+Desert Eagle .50AE shot by vabadus, CC0 1.0
+The quieter field echo in the Arc Cannon.
+https://freesound.org/people/vabadus/sounds/151071/
+
+The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
+Three shotgun excerpts add body to the Scatter Blaster.
+https://opengameart.org/node/21826
+
+Enemy gunfire
+50 CC0 Sci-Fi SFX by rubberduck
+shoot_01.ogg (0.25 s)
+https://opengameart.org/content/50-cc0-sci-fi-sfx
+Kenney's Sci-fi Sounds and Impact Sounds supply additional layers.
+https://kenney.nl/assets/sci-fi-sounds
+https://kenney.nl/assets/impact-sounds
+
+Target impacts, shield blocks, hull damage and crate breaks
+Thwack Sounds by Jordan Irwin (AntumDeluge), CC0 1.0
+thwack-02.wav, thwack-05.wav and thwack-06.wav
+https://opengameart.org/content/thwack-sounds
+
+Impact Sounds by Kenney, CC0 1.0
+impactPunch_medium, impactPunch_heavy, impactWood_light, impactWood_medium and impactPlank_medium
+https://kenney.nl/assets/impact-sounds
+
+Small explosions and enemy destruction
+Sci-Fi Sounds by Kenney, CC0 1.0
+lowFrequency_explosion_000.ogg and lowFrequency_explosion_001.ogg
+https://kenney.nl/assets/sci-fi-sounds

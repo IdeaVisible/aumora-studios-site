@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#130f0d" />
+    <title>Morticulture — The Withered Chapel</title>
+    <link rel="icon" href="./assets/sigil.svg" />
+    <link rel="preload" as="image" href="./assets/cover.webp" />
+    <script type="module" crossorigin src="./assets/index-Bidu_NPp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7aITgdTi.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="world" aria-label="First-person view of the Withered Chapel"></canvas>
+      <div id="play-ui" hidden>
+        <div class="vignette"></div>
+        <div id="damage-wash"></div>
+        <header class="hud-top">
+          <div class="location">
+            <i class="loc-glyph">✧</i>
+            <div><small id="map-heading">THE WITHERED CHAPEL</small><strong id="location"></strong></div>
+          </div>
+          <div class="objective"><small>OBJECTIVE</small><span id="objective"></span></div>
+        </header>
+        <div id="reticle"></div>
+        <div id="target"></div>
+        <div id="notice" role="status"></div>
+        <div id="hands">
+          <img id="left-hand" src="./assets/hand-left.webp" alt="" />
+          <div id="casting-hand">
+            <img id="right-hand" src="./assets/hand-right.webp" alt="" /><i
+              id="cast-source"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+        <div id="tutorial"></div>
+        <footer id="hud">
+          <div class="vitals">
+            <div class="stat">
+              <span data-icon="heart"></span>
+              <div>
+                <small>VITALITY</small><b id="hp">100</b><i><em id="hp-bar"></em></i>
+              </div>
+            </div>
+            <div class="stat spores">
+              <span data-icon="seed"></span>
+              <div>
+                <small>SPORES</small><b id="sp">100</b><i><em id="sp-bar"></em></i>
+              </div>
+            </div>
+          </div>
+          <div class="grimoire">
+            <div class="spell-name"><i></i><span id="spell-name"></span><i></i></div>
+            <div id="slots"></div>
+          </div>
+          <div class="covenant">
+            <span data-icon="squad"></span>
+            <div>
+              <small>COVENANT <span id="count">0/6</span></small
+              ><b id="stance">Assault</b><small class="command-key">Q · CHANGE STANCE</small>
+            </div>
+          </div>
+        </footer>
+        <section id="squad" hidden></section>
+      </div>
+      <section id="front">
+        <div id="cover"></div>
+        <div class="shade"></div>
+        <div class="inset-frame"></div>
+        <header class="menu-head">
+          <div class="chapter">
+            <span id="crest"></span>
+            <div><small id="chapter-count">MAP 1 / 10</small><strong id="chapter-title">The Withered Chapel</strong></div>
+          </div>
+          <nav>
+            <button id="audio" class="utility"></button
+            ><button id="fullscreen" class="utility" aria-label="Toggle fullscreen">
+              <span data-icon="full"></span><span>Fullscreen</span>
+            </button>
+          </nav>
+        </header>
+        <div id="home" class="menu-body">
+          <div class="flourish" aria-hidden="true">
+            <i></i
+            ><svg viewBox="0 0 100 28">
+              <path
+                d="M1 20C25 20 26 5 48 14S75 20 98 7M20 18 13 10q12 0 13 5m6-4-2-8q8 1 9 7m24 7 3-9q5 3 1 9m8-1 8-11q2 7-3 10M45 12q2-12 7-10 2 5-4 11"
+              /></svg
+            ><i></i>
+          </div>
+          <h1><img src="./assets/wordmark.svg" alt="Morticulture" /></h1>
+          <p class="motto">Sow Death. <em>Reap Life.</em></p>
+          <p class="premise" id="map-brief">
+            Possess the fallen. Cultivate your army.<br />Claim the seed beneath the chapel.
+          </p>
+          <label class="map-select">Campaign map <select id="map-select" aria-label="Campaign map"></select></label>
+          <div class="actions">
+            <button disabled id="enter" class="primary">
+              <span data-icon="nurture"></span><span id="enter-label">Enter the chapel</span
+              ><span data-icon="arrow"></span></button
+            ><button id="guide" class="secondary">
+              <span data-icon="guide"></span>Field guide
+            </button>
+          </div>
+          <p id="load-status" role="status"></p>
+        </div>
+        <div id="intermission" class="menu-body" hidden>
+          <small class="eyebrow" id="inter-kicker"></small>
+          <h2 id="inter-title"></h2>
+          <p id="inter-text"></p>
+          <div class="actions">
+            <button class="primary" id="continue"></button
+            ><button class="secondary" id="pause-guide">
+              <span data-icon="guide"></span>Field guide
+            </button>
+          </div>
+          <button id="abandon" class="text-button">Return to title</button>
+        </div>
+        <footer class="menu-foot">
+          <div>
+            <kbd>W A S D</kbd> Move <i></i><kbd>Mouse</kbd> Look <i></i><kbd>1 – 0</kbd> Spells
+          </div>
+          <span class="foot-rune">✦</span>
+        </footer>
+      </section>
+      <dialog id="book">
+        <div class="book-head">
+          <div>
+            <small class="eyebrow">THE MORTICULTURIST’S</small>
+            <h2>Field guide</h2>
+          </div>
+          <button
+            id="close-book"
+            class="icon-btn"
+            aria-label="Close field guide"
+            data-icon="close"
+          ></button>
+        </div>
+        <div class="book-tabs" role="tablist">
+          <button data-tab="spells">Spells</button><button data-tab="creatures">Bestiary</button
+          ><button data-tab="controls">Controls</button><button data-tab="map">Map</button>
+        </div>
+        <div id="book-content"></div>
+      </dialog>
+    </main>
+  </body>
+</html>

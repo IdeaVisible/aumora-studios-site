@@ -1,0 +1,26 @@
+{
+  "title": "Squish Sounds Effects",
+  "author": "EZduzziteh",
+  "license": "CC0 1.0 / public-domain dedication",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://opengameart.org/content/squish-sounds-effects",
+  "downloaded": "2026-11-14",
+  "files": [
+    {
+      "source": "assets/reflesh/audio_sources/squishsplat_impact.mp3",
+      "url": "https://opengameart.org/sites/default/files/squishsplat_impact.mp3",
+      "sha256": "4b347996a324cb23fe82033986c96fb2b098618df626972b7c505e088013bd76"
+    },
+    {
+      "source": "assets/reflesh/audio_sources/squish_01.mp3",
+      "url": "https://opengameart.org/sites/default/files/squish_01_0.mp3",
+      "sha256": "ed0faca6a71070ab5669fe27748e0e143e0f6567b9894224345506261517f2df"
+    },
+    {
+      "source": "assets/reflesh/audio_sources/squish_02.mp3",
+      "url": "https://opengameart.org/sites/default/files/squish_02.mp3",
+      "sha256": "1ea4ec07d2af69d2f1960d317849709ce7b4aaf957f98f80b440da9e833a01ef"
+    }
+  ],
+  "usage": "flesh_impact_01, flesh_impact_02, rip_02; trimmed, faded, levelled and re-encoded to MP3 before import"
+}

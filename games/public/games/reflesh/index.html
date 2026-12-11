@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a181c" />
+    <meta
+      name="description"
+      content="Pilot a one-wheel recovery robot through twenty wilderness and industrial sites. Swing across acid, recycle the infected, and reach extraction."
+    />
+    <title>ReFlesh</title>
+    <link rel="icon" type="image/webp" href="./art/reflesh_game_icon.webp" />
+    <link rel="stylesheet" href="./ui.css" />
+    <script type="module" crossorigin src="./assets/game-CWKd7wzG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BuBi3fBB.css">
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="i-pad" viewBox="0 0 24 24">
+          <path
+            d="M6.5 6h11q3 .2 4.2 7.8c.9 5.6-1.3 6.2-4.9 2.2H7.2C3.6 20 .4 19.3 2.2 13.8 3.3 8.3 3.8 6 6.5 6zM8 9v5m-2.5-2.5h5M15 10h.1m3 3h.1"
+          />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="4" />
+        </symbol>
+        <symbol id="i-fire" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        </symbol>
+        <symbol id="i-hook" viewBox="0 0 24 24">
+          <circle cx="13" cy="4" r="2" />
+          <path d="m12.5 6-2.2 8.5C8.7 21 18 23 20 15l.4-4-3.4 3.2M9.5 7l5.5 1.5" />
+        </symbol>
+        <symbol id="i-jump" viewBox="0 0 24 24">
+          <path d="m4 13 8-8 8 8m-8-6v13M4 20h3m10 0h3" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="game"></div>
+    <picture id="title-still" aria-hidden="true">
+      <source media="(max-aspect-ratio: 93/100)" srcset="./art/title-tall.webp" />
+      <img src="./art/title-wide.webp" alt="" />
+    </picture>
+    <main id="front" aria-label="ReFlesh main menu">
+      <header class="mast">
+        <div class="brand">
+          <img src="./art/rf_company.webp" alt="RF" /><span>RECLAMATION<br />DIVISION</span>
+        </div>
+        <button id="front-sound" class="utility" aria-label="Mute sound">
+          <svg><use href="#i-sound" /></svg><span>Sound on</span>
+        </button>
+      </header>
+      <section class="title-block">
+        <div class="location"><i></i><span id="front-location">Reclamation Works</span></div>
+        <h1><img src="./art/reflesh_wordmark.webp" alt="ReFlesh" /></h1>
+        <p class="tagline">A limb in. A Bio Cube out.</p>
+        <p class="intro">
+          Harpoon the infected, feed your cannon, and reach extraction across twenty reclamation
+          sites.
+        </p>
+        <div class="menu-actions">
+          <button class="primary" id="enter">
+            <svg><use href="#i-play" /></svg><span>Enter the works</span>
+          </button>
+          <button class="secondary" id="dispatch">
+            <svg viewBox="0 0 24 24">
+              <path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" /></svg
+            >Route map
+          </button>
+          <button class="secondary" id="how">
+            <svg><use href="#i-pad" /></svg>Controls
+          </button>
+        </div>
+        <button class="text-button" id="fresh" hidden>Start a fresh run</button>
+      </section>
+      <footer class="title-footer">
+        <span>Aumora Studios</span><span id="front-progress">0 / 20 sites extracted</span>
+      </footer>
+    </main>
+    <section id="hud" hidden aria-label="Recovery unit controls">
+      <div class="status-strip">
+        <img src="./art/rf_company.webp" alt="" />
+        <div class="vitals">
+          <div id="site-tag">01 / Reclamation Works</div>
+          <div class="sector">
+            <span id="sector-no">01</span><strong id="sector">Intake</strong>
+          </div>
+          <div class="integrity">
+            <span>Hull</span>
+            <div class="meter"><i id="life-bar"></i></div>
+            <b id="hp">100</b>
+          </div>
+        </div>
+        <button class="stat" id="ammo-button" title="Reload for one Bio Cube">
+          <span>Rounds</span><b id="ammo">5 / 5</b
+          ><span id="magazine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="stat cubes">
+          <span>Bio Cubes</span
+          ><b><img src="./art/ui-bio-cube.webp" alt="" loading="lazy" /><em id="cubes">0</em></b>
+        </div>
+      </div>
+      <button id="pause" class="square" aria-label="Pause">
+        <svg><use href="#i-pause" /></svg>
+      </button>
+      <button id="lens" class="square" aria-label="Change camera zoom" title="Change camera zoom">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div class="kit" aria-label="Fabrication">
+        <button data-kit="drone" aria-label="Fabricate Bio Drone for two cubes">
+          <img src="./art/ui-drone.webp" alt="" loading="lazy" /><kbd>1</kbd><span>Drone</span
+          ><b>2 ◇</b>
+        </button>
+        <button data-kit="shield" aria-label="Fabricate Bio Shield for two cubes">
+          <img src="./art/ui-shield.webp" alt="" loading="lazy" /><kbd>2</kbd><span>Shield</span
+          ><b>2 ◇</b>
+        </button>
+        <button data-kit="blade" aria-label="Fabricate Bio Blade for one cube">
+          <img src="./art/ui-blade.webp" alt="" loading="lazy" /><kbd>3</kbd><span>Blade</span
+          ><b>1 ◇</b>
+        </button>
+      </div>
+      <div id="route" aria-label="Route progress"></div>
+      <div id="touch-controls">
+        <div id="pad-zone" aria-label="Drag to move or winch">
+          <span class="move-hint">Drag to move</span>
+          <div id="pad"><span></span></div>
+        </div>
+        <div class="actions">
+          <button id="jump" class="touch-button" aria-label="Jump">
+            <svg><use href="#i-jump" /></svg><span>Jump</span>
+          </button>
+          <button id="hook" class="touch-button" aria-label="Fire or release hook">
+            <svg><use href="#i-hook" /></svg><span>Hook</span>
+          </button>
+          <button id="fire" class="touch-button" aria-label="Fire cannon">
+            <svg><use href="#i-fire" /></svg><span>Fire</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="veil" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="dialog-head">
+          <div class="location"><i></i><span id="panel-kicker">Reclamation Works</span></div>
+          <button id="close" class="square" aria-label="Close">
+            <svg><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <div class="dialog-actions" id="panel-actions"></div>
+      </div>
+    </section>
+    <div id="loading" role="status">
+      <img src="./art/rf_company.webp" alt="RF" /><strong>Opening the works</strong
+      ><span id="loading-text">Preparing the recovery unit…</span>
+    </div>
+  </body>
+</html>

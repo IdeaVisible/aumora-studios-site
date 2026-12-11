@@ -1,0 +1,36 @@
+(() => {
+  const paths={
+    battle:'<path d="M4 3l4 1 12 13-3 3L5 7zM5 16l-3 3 3 3 3-4m8-13 4-2-1 5-5 5m-3 2-3 3m6-1 5-5M5 12l7 7"/>',
+    tree:'<circle cx="12" cy="4" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M12 6.3v5M5 16.7v-5h14v5"/>',
+    book:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/>',
+    shards:'<path d="M12 2l4 7-4 10L8 9zM5 8 2 12l6 8-1-7zm14 0 3 4-6 8 1-7z"/>',
+    sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
+    mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
+    settings:'<path d="m9 3 1-2h4l1 2 2 1 2-.2 2 3-1.3 2v3l1.3 2-2 3-2-.2-2 1-1 2h-4l-1-2-2-1-2 .2-2-3 1.3-2v-3L3 7l2-3 2 .2z" transform="translate(0 1)"/><circle cx="12" cy="11.8" r="3.2"/>',
+    map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+    scan:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/>',
+    target:'<circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/>',
+    bug:'<path d="m5 5 3 3m8 0 3-3M3 12h4m10 0h4M4 19l4-3m8 0 4 3M8 9l4-3 4 3v6l-4 5-4-5zM12 9v8"/>',
+    hostile:'<path d="m3 4 5 3 4 1 4-1 5-3-2 10-5 4-2 4-2-4-5-4zM6 10l4 2m4 0 4-2"/>',
+    timer:'<circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v5l3 1m3-9 2-2"/>',
+    grid:'<path d="M3 7h18M3 12h18M3 17h18M7 3v18M12 3v18M17 3v18"/>',
+    expand:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>',
+    flag:'<path d="M5 21V3m0 1c5-5 9 5 15 0v10c-6 5-10-4-15 0"/>',
+    dna:'<path d="M6 2c0 8 12 12 12 20M18 2c0 8-12 12-12 20M8 5h8M9 8h6m-6 8h6m-7 3h8"/>',
+    chevron:'<path d="m9 5 7 7-7 7"/>',plus:'<path d="M12 4v16M4 12h16"/>',close:'<path d="m5 5 14 14m0-14L5 19"/>',
+    bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-8z"/>',play:'<path fill="currentColor" stroke="none" d="M6 3l15 9L6 21z"/>',
+    pause:'<path d="M7 4v16m10-16v16" stroke-width="4"/>',
+    line:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    wedge:'<circle cx="12" cy="7" r="1.6"/><circle cx="6" cy="15" r="1.6"/><circle cx="18" cy="15" r="1.6"/>',
+    spread:'<circle cx="5" cy="6" r="1.5"/><circle cx="18" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="18" r="1.5"/>',
+    melee:'<path d="m4 20 5-7m-3-1 5 4m-3-4C16 8 18 2 18 2c2 7-1 12-7 14"/>',
+    ranged:'<path d="m4 19 14-14m-7 1 8-2-2 8M4 12l7-7m1 15 7-7"/>',
+    flying:'<path d="M2 5c4 1 7 3 10 8 3-5 6-7 10-8l-4 9-4 1-2 5-2-5-4-1z"/>',
+    psionic:'<path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    check:'<path d="m4 12 5 5L20 6"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
+    left:'<path d="m15 5-7 7 7 7"/>', skull:'<path d="M5 16C-2 0 26 0 19 16l-3 1-1 4H9l-1-4z"/><path d="m7 11 3 2m4 0 3-2"/>'
+  };
+  window.icon=(name,size=18)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||'')+'</svg>';
+})();

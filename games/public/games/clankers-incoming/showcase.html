@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a211e" />
+    <title>Enemy animations · Clankers Incoming!</title>
+    <link rel="icon" href="./art/tower/scrap.webp" />
+    <script type="module" crossorigin src="./assets/game-CD8w8Wt3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-4sYKQqi2.js">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-PRQuNbLz.css">
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <img class="wordmark" src="./art/ui/wordmark.webp" alt="Clankers Incoming!" />
+        <div class="heading"><h1>Enemy animations</h1></div>
+        <a class="game-link" href="./index.html">Return to game</a>
+      </div>
+    </header>
+    <main>
+      <div class="toolbar iron-frame" role="group" aria-label="Animation controls">
+        <div class="view-switch control-bank" role="group" aria-label="View">
+          <button type="button" data-view="lineup" aria-pressed="true">
+            <i class="grid-icon" aria-hidden="true"></i>Lineup
+          </button>
+          <button type="button" data-view="inspect" aria-pressed="false">
+            <i class="lens-icon" aria-hidden="true"></i>Inspector
+          </button>
+        </div>
+        <select id="scope" aria-label="Lineup selection">
+          <option value="all">Full roster</option>
+          <option value="new">Boss-capable machines</option>
+          <option value="boss">Boss variants</option>
+        </select>
+        <div class="clip-switch control-bank" role="group" aria-label="Animation clip">
+          <button type="button" data-clip="move" aria-pressed="true">Movement</button>
+          <button type="button" data-clip="attack" aria-pressed="false">Attack</button>
+          <button type="button" data-clip="hit" aria-pressed="false">Hit</button>
+          <button type="button" data-clip="death" aria-pressed="false">Death</button>
+        </div>
+        <div class="transport control-bank" role="group" aria-label="Playback">
+          <button
+            type="button"
+            class="play-button"
+            id="play"
+            title="Pause or play [Space]"
+            aria-keyshortcuts="Space"
+          >
+            <i class="play-icon" aria-hidden="true"></i><span>Pause</span>
+          </button>
+          <select id="rate" aria-label="Playback speed" title="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+      <p id="load-status" class="loading" role="status">Loading the painted machine sheets…</p>
+      <section id="lineup" class="lineup" aria-label="Animated enemy lineup"></section>
+      <section id="inspector" aria-label="Animation inspector" hidden>
+        <div class="inspection iron-frame">
+          <div id="focus-bed" class="bed focus-bed">
+            <canvas id="focus-canvas" aria-label="Enlarged enemy animation"></canvas>
+            <div class="scale-window">
+              <canvas id="actual-size" aria-label="Game-size comparison"></canvas
+              ><span id="scale-caption">Game size</span>
+            </div>
+          </div>
+          <aside class="inspector-panel">
+            <div class="selector-bank">
+              <div class="selector-field">
+                <label class="field-label" for="machine">Machine</label>
+                <select id="machine"></select>
+              </div>
+              <div id="variant-control" class="selector-field" hidden>
+                <label class="field-label" for="variant">Paint and scale</label>
+                <select id="variant">
+                  <option value="standard">Standard</option>
+                  <option value="boss">Boss</option>
+                </select>
+              </div>
+              <div class="selector-field">
+                <label class="field-label" for="surface">Backdrop</label>
+                <select id="surface">
+                  <option value="workbench">Workbench grid</option>
+                  <option value="dustyard">Dustyard terrain</option>
+                </select>
+              </div>
+            </div>
+            <div class="plate-rule" aria-hidden="true"></div>
+            <div class="identity">
+              <h2 id="machine-title"></h2>
+              <p id="machine-role" class="role"></p>
+            </div>
+            <p id="motion-note" class="motion-note"></p>
+            <dl>
+              <div>
+                <dt>Clip</dt>
+                <dd id="clip-readout"></dd>
+              </div>
+              <div>
+                <dt>Frames</dt>
+                <dd id="count-readout"></dd>
+              </div>
+              <div>
+                <dt>Duration at 1×</dt>
+                <dd id="time-readout"></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+        <div class="film-panel iron-frame">
+          <div class="film-bar">
+            <h2>Frames</h2>
+            <output id="frame-readout" aria-label="Current frame"></output>
+            <div class="step-controls control-bank" role="group" aria-label="Frame navigation">
+              <button
+                type="button"
+                id="prev"
+                aria-keyshortcuts="ArrowLeft"
+                title="Previous frame [Left]"
+                aria-label="Previous frame"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                id="next"
+                title="Next frame [Right]"
+                aria-label="Next frame"
+                aria-keyshortcuts="ArrowRight"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+          <div id="filmstrip" class="filmstrip" aria-label="Frame strip"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
