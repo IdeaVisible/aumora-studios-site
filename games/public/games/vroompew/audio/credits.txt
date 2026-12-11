@@ -1,0 +1,3 @@
+Pew Pew Vroom Vroom audio from Aumora Studios' Godot sound bank.
+Music: After Hours, calm1, calm2, energetic1 and energetic2 from the game's active soundtrack.
+Combat recordings and CC0 layers are credited in Combat-SFX-Credits.txt and the two Kenney license files.

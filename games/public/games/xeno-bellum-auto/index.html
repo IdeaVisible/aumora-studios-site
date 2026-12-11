@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1913">
+  <meta name="description" content="Command an illustrated alien brood through 100 encounters in ten sectors on Easy, Normal or Hard. Recruit, evolve, and unleash battlefield powers.">
+  <title>Xeno Bellum Auto · Alien Army Autobattler</title>
+  <link rel="icon" href="assets/sigil.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fieldbook.css"><link rel="stylesheet" href="overworld.css?v=4"><link rel="stylesheet" href="command-deck.css?v=4">
+</head>
+<body data-view="map">
+  <header class="topbar"><div class="topinner">
+    <button class="brand" data-nav="map" aria-label="Xeno Bellum Auto, campaign map">
+      <img class="sigil" src="assets/sigil.webp" alt=""><span class="titlelock"><img src="assets/title.webp" alt="Xeno Bellum Auto"><small>ALIEN ARMY AUTOBATTLER</small></span>
+    </button>
+    <nav aria-label="Game sections">
+      <button data-nav="map" class="active"><i data-icon="map"></i>Campaign</button><button data-nav="battle"><i data-icon="battle"></i>Battlefront</button>
+      <button data-nav="evolution"><i data-icon="tree"></i>Evolution</button>
+      <button data-nav="bestiary"><i data-icon="book"></i>Bestiary</button>
+    </nav>
+    <div class="headtools"><div class="wallet" title="Biomass · this run"><i data-icon="bug"></i><strong id="balance">96</strong><small>BIOMASS</small></div><div class="wallet helix" title="Helix shards · permanent"><i data-icon="dna"></i><strong id="shards">0</strong><small>HELIX</small></div><span class="headrule"></span><button class="iconbutton" id="sound" aria-label="Mute sound"></button><button class="iconbutton" id="settings" aria-label="Game settings"><i data-icon="settings"></i></button></div>
+  </div></header>
+  <main>
+    <section id="battleView">
+      <div class="pagehead"><div><div class="eyebrow"><span class="headmark"></span><span id="campaignLabel">CAMPAIGN &nbsp;/&nbsp; SECTOR 01</span><button id="difficultyButton" class="mode-button" aria-label="Change campaign difficulty">Normal</button></div><h1 id="sectorName">Sporefall Basin</h1></div>
+        <div class="encgroup"><div class="encnum"><span>ENCOUNTER</span><strong id="encounterNo">01 <small>/ 100</small></strong></div><button class="outline" id="restorePrep"><i data-icon="flag"></i>Replay Encounter</button></div>
+      </div>
+      <div class="commandgrid">
+        <section class="arena panel" aria-label="Battlefield">
+          <div class="scoreboard">
+            <div class="faction left"><div class="factionmark"><i data-icon="bug"></i></div><div class="factiontext"><span>Your brood</span><strong id="allyCount">05 <small>UNITS</small></strong></div><div class="hp"><b id="allyHp"></b></div></div>
+            <div class="versus">VS</div>
+            <div class="faction right"><div class="factionmark"><i data-icon="hostile"></i></div><div class="factiontext"><span>Feral brood</span><strong id="enemyCount">20 <small>UNITS</small></strong></div><div class="hp"><b id="enemyHp"></b></div></div>
+          </div>
+          <div class="field" id="field">
+            <div class="terrain" id="terrain"></div><div class="fieldshade"></div><div id="phaser" aria-label="Live alien battlefield"></div>
+            <div class="phase"><b></b><span id="phaseText">Deployment phase</span></div>
+            <div class="fieldclock"><i data-icon="timer"></i><span id="battleClock">00:00</span></div>
+            <div id="leaderHud" hidden><span id="leaderLabel"></span><b id="leaderName"></b><i><em id="leaderHealth"></em></i><small id="leaderAction"></small></div><div id="aimHint" hidden></div><div id="pauseBanner" hidden>Battle paused</div>
+          </div>
+          <div class="tacticalbar"><span><i data-icon="scan"></i><span id="objectiveName">First contact</span></span><div class="theatercontrols"><button data-field-power="0" title="Acid Bloom">Acid</button><button data-field-power="1" title="Psionic Rift">Rift</button><button data-field-power="2" title="Brood Surge">Surge</button><button id="fieldStart" title="Start or pause combat"><i data-icon="play"></i></button></div><div><button id="speed" title="Change simulation speed" aria-label="Change simulation speed">1×</button><i class="divider"></i><button id="expand" aria-label="Expand battlefield" title="Expand battlefield"><i data-icon="expand"></i></button></div></div>
+        </section>
+        <aside class="roster panel">
+          <div class="panelheading"><div class="titlepair"><i data-icon="dna"></i><h2>Your brood</h2></div><button class="spawnbutton" id="manage" aria-label="Spawn organisms"><i data-icon="plus"></i>Spawn</button></div>
+          <div class="rosterlabel"><span>DEPLOYED STRAINS</span><span id="strainCount">03</span></div>
+          <div id="armyList" class="armylist"></div>
+          <button class="scout" data-act="scout"><i data-icon="scan"></i><span id="scoutText"></span><span>›</span></button><div class="formationblock"><div class="rosterlabel"><span>FORMATION</span><button id="formationInfo" class="smallinfo" aria-label="Formation guide"><i data-icon="info"></i></button></div><div class="formations" id="formations"></div></div>
+          <div class="prepbuttons"><button class="outline" data-act="deployment"><i data-icon="line"></i>Orders</button><button class="outline" data-act="provisions"><i data-icon="shards"></i>Infusions</button></div><div id="buffStatus" hidden></div><button class="primary launch" id="start"><i data-icon="play"></i>Begin battle</button>
+        </aside>
+      </div>
+      <section class="powersection"><div class="powerheading"><div class="titlepair"><i data-icon="bolt"></i><h2>Commander powers</h2></div><span class="powerguide" id="powerGuide">Available during combat</span></div><div class="powergrid" id="powerGrid"></div><button class="rallybutton" id="rally"><i data-icon="flag"></i><strong>Rally</strong><small id="rallyLabel">Reposition</small><kbd>R</kbd></button></section>
+    </section>
+    <section id="otherView" hidden></section>
+    <footer><div><b class="online"></b><span id="saveStatus">Loading progress…</span></div><span class="shortcut"><kbd>SPACE</kbd> Pause <i></i><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Powers</span></footer>
+  </main>
+  <dialog id="modal"><div id="modalBody"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
+  <script src="phaser.min.js"></script><script src="arcade-saves-client.js?v=1"></script><script src="icons.js"></script><script src="campaign.js?v=4"></script><script src="progression.js?v=4"></script><script src="save.js?v=4"></script><script src="audio.js"></script><script src="overworld.js?v=4"></script><script src="laboratory.js"></script><script src="combat.js?v=4"></script><script src="renderer.js?v=4"></script><script src="interface.js?v=4"></script>
+</body></html>

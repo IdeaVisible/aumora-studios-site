@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d14" />
+    <meta name="description" content="Play free browser games from Aumora Studios. Discover your next favorite and jump straight into fullscreen play." />
+    <link rel="canonical" href="https://games.aumorastudios.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aumora Studios Games" />
+    <meta property="og:title" content="Aumora Studios Games — Free Browser Games" />
+    <meta property="og:description" content="Discover and play original browser games from Aumora Studios." />
+    <meta property="og:url" content="https://games.aumorastudios.com/" />
+    <meta property="og:image" content="https://games.aumorastudios.com/brand/arcade-social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An orange salvage ship lights up a violet nebula in Scrap Astra Battle." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Aumora Studios Games — Free Browser Games</title>
+    <link rel="icon" href="/brand/aumora-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/brand/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" type="module"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#games">Skip to games</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="wordmark" href="#top" aria-label="Aumora Studios Games home"><img src="/brand/aumora-studios.svg" alt="Aumora Studios" width="858" height="746" /><span>Games</span></a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#top" data-nav="discover" aria-current="location">Discover</a>
+          <a href="#new-arrivals" data-nav="new">New arrivals</a>
+          <a href="#genres" data-nav="genres">Genres</a>
+          <a href="#my-arcade" data-nav="library">My games</a>
+        </nav>
+        <div class="masthead-actions">
+          <button id="search-open" class="icon-action search-open" type="button" aria-label="Search games" aria-controls="search-form" aria-expanded="false" title="Search games (/)"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#search" /></svg></button>
+          <button id="account-open" class="account-trigger" type="button" aria-haspopup="dialog">
+            <img src="/brand/aumora-mark.svg" width="32" height="32" alt="" />
+            <span id="account-label">Sign in</span>
+          </button>
+          <button id="menu-open" class="icon-action menu-open" type="button" aria-label="Browse" aria-controls="mobile-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#menu" /></svg></button>
+        </div>
+        <form id="search-form" class="search-box" role="search" aria-label="Game catalog" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#search" /></svg>
+          <label for="search" class="sr-only">Search games and genres</label>
+          <input id="search" type="search" placeholder="Search games and genres" autocomplete="off" enterkeyhint="search" />
+          <button id="search-close" class="icon-action" type="button" aria-label="Close search" title="Close search"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#close" /></svg></button>
+        </form>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Browse games" hidden>
+          <a href="#top" data-nav="discover">Discover</a>
+          <a href="#games">All games</a>
+          <a href="#new-arrivals" data-nav="new">New arrivals</a>
+          <a href="#genres" data-nav="genres">Genres</a>
+          <a href="#my-arcade" data-nav="library">My games</a>
+          <a href="#leaderboards" data-nav="scores">Leaderboards</a>
+        </nav>
+      </div>
+    </header>
+    <main class="arcade-main">
+      <div class="shell notice catalog-loading" id="loading" role="status">
+        <img src="/brand/aumora-mark.svg" width="56" height="56" alt="" />
+        <span>Loading the arcade…</span>
+      </div>
+      <section id="game-player" class="shell game-player" aria-labelledby="player-title" hidden>
+        <header class="player-toolbar">
+          <div class="player-identity">
+            <button id="player-close" class="player-control player-close" type="button" aria-label="Back to games" title="Back to games"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#left" /></svg></button>
+            <div>
+              <p>Now playing</p>
+              <h1 id="player-title"></h1>
+            </div>
+          </div>
+          <div class="player-actions" role="group" aria-label="Game controls">
+            <a id="player-leaderboard" class="player-control" aria-label="Game leaderboard" title="Game leaderboard" hidden><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#trophy" /></svg><span>Scores</span></a>
+            <button id="player-save" type="button" class="player-control"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg><span>Save game</span></button>
+            <button id="player-share" type="button" class="player-control" aria-label="Copy game link" title="Copy game link"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#link" /></svg><span>Copy link</span></button>
+            <button id="player-size" type="button" class="player-control player-size" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#expand" /></svg><span>Fullscreen</span></button>
+          </div>
+        </header>
+        <div id="player-share-field" class="player-share-field" hidden>
+          <label for="player-url">Game link</label><input id="player-url" type="url" readonly />
+        </div>
+        <div class="player-screen">
+          <div id="player-mount"></div>
+          <div id="player-feedback" class="player-feedback" hidden>
+            <img id="player-loader" src="/brand/aumora-mark.svg" width="56" height="56" alt="" />
+            <p id="player-message" role="status"></p>
+            <button id="player-retry" type="button" class="action secondary-action" hidden>Try again</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="spotlight" class="spotlight" aria-label="Featured games" aria-roledescription="carousel" hidden>
+        <div id="spotlight-art" class="spotlight-art" aria-hidden="true"></div>
+        <div class="shell spotlight-inner">
+          <div class="spotlight-copy">
+            <p class="feature-label"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#spark" /></svg> Featured game</p>
+            <h1 id="feature-title" class="feature-title"></h1>
+            <p class="game-meta"><span id="feature-genre"></span><span>Free to play</span><span>Browser game</span></p>
+            <p id="feature-description" class="feature-description"></p>
+            <div class="spotlight-actions">
+              <a id="feature-play" class="action primary-action"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#play" /></svg><span>Play now</span></a>
+              <button id="feature-details" class="icon-action" type="button" aria-label="Game details" title="Game details"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#info" /></svg></button>
+              <button id="feature-save" class="icon-action save-action" type="button" aria-label="Save game" title="Save game"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg></button>
+              <button id="feature-share" class="icon-action" type="button" aria-label="Copy game link" title="Copy game link"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#link" /></svg></button>
+            </div>
+            <div class="spotlight-switcher" id="feature-switcher" hidden>
+              <div id="feature-picks" class="feature-picks" role="group" aria-label="Choose a featured game"></div>
+              <button id="feature-rotation" class="rotation-button" type="button" aria-label="Pause featured games" title="Pause featured games"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#pause" /></svg></button>
+            </div>
+          </div>
+          <div id="feature-arrows" class="feature-arrows" role="group" aria-label="Featured game controls" hidden>
+            <button id="feature-prev" class="icon-action" type="button" aria-label="Previous featured game" title="Previous featured game"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#left" /></svg></button>
+            <button id="feature-next" class="icon-action" type="button" aria-label="Next featured game" title="Next featured game"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#right" /></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell arcade-shelves">
+        <section id="continue-playing" class="shelf continue-shelf" aria-labelledby="continue-title" hidden>
+          <div class="section-head"><h2 id="continue-title">Continue playing</h2></div>
+          <div id="continue-list" class="game-grid landscape-rail"></div>
+        </section>
+
+        <section id="games" class="shelf catalog-shelf" aria-labelledby="floor-title" tabindex="-1" hidden>
+          <div class="section-head">
+            <div class="heading-group"><h2 id="floor-title">Find your next obsession</h2><span id="floor-count" class="counter" hidden></span></div>
+            <div class="shelf-actions">
+              <a id="all-games" class="text-control" href="#games">All games <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#arrow" /></svg></a>
+              <button id="shuffle" class="text-control" type="button" hidden><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#dice" /></svg> Surprise me</button>
+              <div id="catalog-arrows" class="rail-arrows" aria-label="Browse game posters" role="group">
+                <button id="catalog-prev" class="icon-action" type="button" aria-label="Previous posters" title="Previous posters"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#left" /></svg></button>
+                <button id="catalog-next" class="icon-action" type="button" aria-label="Next posters" title="Next posters"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#right" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <p id="unavailable-game" class="notice" role="status" hidden>This game is unavailable. Try another game below.</p>
+          <div id="game-list" class="game-grid poster-grid"></div>
+          <div id="no-results" class="empty-state" hidden>
+            <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#search" /></svg>
+            <div><h3>No matching games</h3><p>Try another title or genre.</p></div>
+            <button type="button" id="clear-search" class="text-control">Show all games <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#arrow" /></svg></button>
+          </div>
+        </section>
+
+        <section id="game-promo" class="game-promo" aria-labelledby="promo-title" hidden>
+          <div id="promo-art" class="promo-art" aria-hidden="true"></div>
+          <div id="promo-poster" class="promo-poster" aria-hidden="true"></div>
+          <div class="promo-copy">
+            <p id="promo-kicker" class="feature-label"></p>
+            <h2 id="promo-title"></h2>
+            <p class="game-meta"><span id="promo-genre"></span><span>Free to play</span></p>
+            <p id="promo-description" class="feature-description"></p>
+            <div class="spotlight-actions">
+              <a id="promo-play" class="action primary-action"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#play" /></svg><span>Play now</span></a>
+              <button id="promo-details" class="icon-action" type="button" aria-label="Game details" title="Game details"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#info" /></svg></button>
+              <button id="promo-save" class="icon-action save-action" type="button" aria-label="Save game" title="Save game"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="genres" class="shelf genre-shelf" aria-labelledby="genres-title" tabindex="-1" hidden>
+          <div class="section-head"><h2 id="genres-title">What do you feel like playing?</h2></div>
+          <div id="genre-filters" class="genre-grid"></div>
+        </section>
+
+        <section id="new-arrivals" class="shelf browse-page" aria-labelledby="arrivals-title" tabindex="-1" hidden>
+          <div class="section-head"><h1 id="arrivals-title">New arrivals</h1></div>
+          <div id="arrival-list" class="game-grid poster-grid"></div>
+        </section>
+
+        <section id="my-arcade" class="library browse-page" aria-labelledby="library-title" tabindex="-1" hidden>
+          <div class="library-intro"><h1 id="library-title">My games</h1><p>Your saved games and recent plays on this browser.</p></div>
+          <section class="library-shelf" aria-labelledby="saved-title">
+            <div class="section-head"><div class="heading-group"><h2 id="saved-title" tabindex="-1">Saved games</h2><span id="saved-count" class="counter"></span></div></div>
+            <div id="saved-list" class="game-grid poster-grid"></div>
+            <div id="saved-empty" class="empty-state">
+              <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg>
+              <div><h3>Save your first game</h3><p>Add a game to keep it here.</p></div>
+              <a class="text-control" href="#games">Browse games <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#arrow" /></svg></a>
+            </div>
+          </section>
+          <section class="library-shelf" aria-labelledby="recent-title">
+            <div class="section-head"><div class="heading-group"><h2 id="recent-title">Recently played</h2><span id="recent-count" class="counter"></span></div></div>
+            <div id="recent-list" class="game-grid landscape-grid"></div>
+            <div id="recent-empty" class="empty-state">
+              <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#play" /></svg>
+              <div><h3>Ready to play?</h3><p>The games you launch will appear here.</p></div>
+              <a class="text-control" href="#games">Pick a game <svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#arrow" /></svg></a>
+            </div>
+          </section>
+        </section>
+
+      <section
+        id="leaderboards"
+        class="library"
+        aria-labelledby="leaderboard-title"
+        tabindex="-1"
+        hidden
+      >
+        <div class="library-intro">
+          <h1 id="leaderboard-title">Leaderboards</h1>
+          <p>Compare your best progress in each game.</p>
+        </div>
+        <div class="leaderboard-panel">
+          <div class="leaderboard-header">
+            <label for="leaderboard-game">Game</label>
+            <select id="leaderboard-game"></select>
+            <a id="leaderboard-play" class="action primary-action">Play game</a>
+          </div>
+          <div class="leaderboard-scroll">
+            <table class="score-table" aria-label="Top scores" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Player</th>
+                  <th id="leaderboard-metric" scope="col">Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-rows"></tbody>
+            </table>
+          </div>
+          <p id="leaderboard-status" role="status"></p>
+          <div class="leaderboard-controls">
+            <button id="leaderboard-sign-in" class="action secondary-action" type="button">
+              Sign in to post a score
+            </button>
+            <form id="leaderboard-form" method="post" hidden>
+              <label for="leaderboard-name">Public display name</label>
+              <input id="leaderboard-name" name="name" maxlength="24" minlength="2" required />
+              <button id="leaderboard-submit" class="action primary-action" type="submit">
+                Post my score
+              </button>
+              <button id="leaderboard-remove" class="action secondary-action" type="button" hidden>
+                Remove my entry
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+        <div class="account-heading">
+          <h2 id="account-title">Aumora account</h2>
+          <button id="account-close" class="player-control" type="button">Close</button>
+        </div>
+        <p>Sign in to sync game progress across devices. Guest play is free.</p>
+        <p id="account-reopen" hidden>Reopen a running game to play with the selected account.</p>
+        <form id="account-form" method="post" hidden>
+          <label for="account-email">Email</label>
+          <input
+            id="account-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            maxlength="254"
+            required
+          />
+          <label for="account-password">Password</label>
+          <input
+            id="account-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            aria-describedby="account-password-help"
+            required
+          />
+          <p id="account-password-help" hidden>
+            Use at least 12 characters. Keep your password in a password manager.
+          </p>
+          <div class="account-actions">
+            <button id="account-submit" class="action primary-action" type="submit">Sign in</button>
+            <button id="account-toggle" class="action secondary-action" type="button">
+              Create an account
+            </button>
+          </div>
+        </form>
+        <div id="account-signed-in" hidden>
+          <p id="account-address"></p>
+          <label class="account-import" for="account-import">
+            <input id="account-import" type="checkbox" />
+            Copy this browser’s progress into empty cloud saves when I open a game.
+          </label>
+          <button id="account-sign-out" class="action secondary-action" type="button">
+            Sign out
+          </button>
+        </div>
+        <p id="account-message" role="status"></p>
+      </dialog>
+
+      <dialog id="game-details" class="details-dialog" aria-labelledby="details-title">
+        <div class="details-header">
+          <div id="details-art" class="details-art" aria-hidden="true"></div>
+          <button id="details-close" class="icon-action details-close" type="button" aria-label="Close game details" title="Close game details"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#close" /></svg></button>
+          <div class="details-heading"><h2 id="details-title"></h2></div>
+        </div>
+        <div class="details-body">
+          <p class="game-meta"><span id="details-genre"></span><span>Free to play</span><span>Browser game</span></p>
+          <p id="details-description"></p>
+          <p id="details-date" class="details-date" hidden></p>
+          <div class="spotlight-actions">
+            <a id="details-play" class="action primary-action"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#play" /></svg><span>Play now</span></a>
+            <button id="details-save" class="icon-action save-action" type="button" aria-label="Save game" title="Save game"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg></button>
+            <a id="details-scores" class="action secondary-action" hidden><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#trophy" /></svg> Scores</a>
+            <button id="details-share" class="icon-action" type="button" aria-label="Copy game link" title="Copy game link"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#link" /></svg></button>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="share-dialog" class="account-dialog" aria-labelledby="share-title">
+        <div class="account-heading"><h2 id="share-title">Share game</h2><button id="share-close" class="icon-action" type="button" aria-label="Close share dialog" title="Close share dialog"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#close" /></svg></button></div>
+        <label for="share-url">Game link</label>
+        <input id="share-url" type="url" readonly />
+      </dialog>
+      <section id="catalog-error" class="shell notice" hidden>
+        <h1>The game list couldn’t load</h1>
+        <p>Open a game directly.</p>
+        <div class="fallback-links">
+          <a href="/games/clankers-incoming/">Clankers Incoming!</a>
+          <a href="/games/vroompew/">Pew Pew Vroom Vroom</a>
+          <a href="/games/scrap-astra/">Scrap Astra Battle</a>
+          <a href="/games/temple-topple/">Temple Topple</a>
+        </div>
+      </section>
+      <noscript>
+        <style>#loading, .primary-nav, .masthead-actions { display: none; }</style>
+        <section class="shell notice">
+          <h1>Aumora Studios Games</h1>
+          <p>Enable JavaScript to browse and play the games.</p>
+        </section>
+      </noscript>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="footer-brand" href="#top" aria-label="Aumora Studios Games home"><img src="/brand/aumora-studios.svg" alt="Aumora Studios" width="858" height="746" /><span>Games</span></a>
+        <a href="https://www.aumorastudios.com/">Aumora Studios</a>
+        <nav aria-label="More from Aumora Studios">
+          <a href="#leaderboards" data-nav="scores">Leaderboards</a>
+          <a href="#my-arcade">My games</a>
+          <a href="https://www.aumorastudios.com/privacy-policy.html">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+    <p id="announcement" class="toast" role="status"></p>
+
+    <template id="card-template">
+      <article class="game-card">
+        <div class="card-art"></div>
+        <button class="card-link" type="button" aria-haspopup="dialog">
+          <span class="game-title"></span>
+          <span class="game-genre"></span>
+        </button>
+        <a class="card-play icon-action"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#play" /></svg></a>
+        <button class="card-save icon-action save-action" type="button"><svg class="icon" aria-hidden="true"><use href="/brand/arcade-icons.svg#plus" /></svg></button>
+      </article>
+    </template>
+  </body>
+</html>

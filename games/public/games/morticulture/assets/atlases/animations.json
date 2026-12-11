@@ -1,0 +1,1129 @@
+{
+  "drudge": {
+    "facings": {
+      "front": "atlases/drudge.webp",
+      "profile": "atlases/drudge-profile.webp",
+      "back": "atlases/drudge-back.webp"
+    },
+    "file": "atlases/drudge.webp",
+    "cell": 144,
+    "columns": 8,
+    "rows": 14,
+    "pivot": [
+      72,
+      139
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 4,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 10,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 15,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 17,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 22,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 28,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 29,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 35,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 39,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 45,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 50,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 52,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 57,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 63,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 64,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 70,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 74,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 80,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 85,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 87,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 92,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 98,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 99,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      }
+    }
+  },
+  "spitter": {
+    "facings": {
+      "front": "atlases/spitter.webp",
+      "profile": "atlases/spitter-profile.webp",
+      "back": "atlases/spitter-back.webp"
+    },
+    "file": "atlases/spitter.webp",
+    "cell": 144,
+    "columns": 8,
+    "rows": 14,
+    "pivot": [
+      72,
+      139
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 4,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 10,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 15,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 17,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 22,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 28,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 29,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 35,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 39,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 45,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 50,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 52,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 57,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 63,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 64,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 70,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 74,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 80,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 85,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 87,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 92,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 98,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 99,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      }
+    }
+  },
+  "wailer": {
+    "facings": {
+      "front": "atlases/wailer.webp",
+      "profile": "atlases/wailer-profile.webp",
+      "back": "atlases/wailer-back.webp"
+    },
+    "file": "atlases/wailer.webp",
+    "cell": 144,
+    "columns": 8,
+    "rows": 14,
+    "pivot": [
+      72,
+      139
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 4,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 10,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 15,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 17,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 22,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 28,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 29,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 35,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 39,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 45,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 50,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 52,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 57,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 63,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 64,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 70,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 74,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 80,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 85,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 87,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 92,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 98,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 99,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      }
+    }
+  },
+  "knight": {
+    "facings": {
+      "front": "atlases/knight.webp",
+      "profile": "atlases/knight-profile.webp",
+      "back": "atlases/knight-back.webp"
+    },
+    "file": "atlases/knight.webp",
+    "cell": 144,
+    "columns": 8,
+    "rows": 14,
+    "pivot": [
+      72,
+      139
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 4,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 10,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 15,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 17,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 22,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 28,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 29,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 35,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 39,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 45,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 50,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 52,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 57,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 63,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 64,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 70,
+        "count": 4,
+        "ms": 180,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 74,
+        "count": 6,
+        "ms": 110,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 80,
+        "count": 5,
+        "ms": 115,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 85,
+        "count": 2,
+        "ms": 105,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 87,
+        "count": 5,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 92,
+        "count": 6,
+        "ms": 125,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 98,
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 99,
+        "count": 6,
+        "ms": 160,
+        "loop": false
+      }
+    }
+  },
+  "leech": {
+    "facings": {
+      "front": "atlases/leech-front.webp",
+      "profile": "atlases/leech-profile.webp",
+      "back": "atlases/leech-back.webp"
+    },
+    "file": "atlases/leech-front.webp",
+    "cell": 192,
+    "columns": 4,
+    "rows": 1,
+    "pivot": [
+      96,
+      184
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      }
+    }
+  },
+  "cantor": {
+    "facings": {
+      "front": "atlases/cantor-front.webp",
+      "profile": "atlases/cantor-profile.webp",
+      "back": "atlases/cantor-back.webp"
+    },
+    "file": "atlases/cantor-front.webp",
+    "cell": 192,
+    "columns": 4,
+    "rows": 1,
+    "pivot": [
+      96,
+      184
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      }
+    }
+  },
+  "widow": {
+    "facings": {
+      "front": "atlases/widow-front.webp",
+      "profile": "atlases/widow-profile.webp",
+      "back": "atlases/widow-back.webp"
+    },
+    "file": "atlases/widow-front.webp",
+    "cell": 192,
+    "columns": 4,
+    "rows": 1,
+    "pivot": [
+      96,
+      184
+    ],
+    "clips": {
+      "host-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "host-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "host-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "host-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "host-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "host-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "host-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "host-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "cultivated-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "cultivated-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "cultivated-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "cultivated-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "cultivated-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "cultivated-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "cultivated-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "cultivated-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      },
+      "possessed-idle": {
+        "start": 0,
+        "count": 1,
+        "ms": 260,
+        "loop": true
+      },
+      "possessed-walk": {
+        "start": 0,
+        "count": 2,
+        "ms": 175,
+        "loop": true
+      },
+      "possessed-attack": {
+        "start": 1,
+        "count": 2,
+        "ms": 195,
+        "loop": false
+      },
+      "possessed-hit": {
+        "start": 2,
+        "count": 1,
+        "ms": 130,
+        "loop": false
+      },
+      "possessed-convert": {
+        "start": 0,
+        "count": 2,
+        "ms": 180,
+        "loop": false
+      },
+      "possessed-death": {
+        "start": 2,
+        "count": 2,
+        "ms": 225,
+        "loop": false
+      },
+      "possessed-corpse": {
+        "start": 3,
+        "count": 1,
+        "ms": 260,
+        "loop": false
+      },
+      "possessed-rise": {
+        "start": 0,
+        "count": 2,
+        "ms": 145,
+        "loop": false
+      }
+    }
+  }
+}

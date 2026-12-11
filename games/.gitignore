@@ -1,0 +1,9 @@
+.vercel/
+node_modules/
+.env
+.env.*
+*.log
+.export.lock
+public/games/.export-*/
+public/games/.backup-*/
+public/.games-*.json
