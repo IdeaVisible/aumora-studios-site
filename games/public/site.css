@@ -379,6 +379,7 @@ h1, h2, h3 { line-height: 1.12; }
   gap: 10px;
 }
 
+.arcade-main { overflow-x: clip; }
 .arcade-shelves { position: relative; }
 .has-spotlight .arcade-shelves { margin-top: -53px; }
 .shelf { position: relative; z-index: 1; margin-bottom: clamp(26px, 3.2vw, 48px); }
