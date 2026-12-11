@@ -290,7 +290,7 @@ h1, h2, h3 { line-height: 1.12; }
   padding-top: calc(var(--header) + 11px);
   padding-bottom: clamp(83px, 7vw, 124px);
 }
-.spotlight-copy { width: min(47vw, 640px); }
+.spotlight-copy { width: min(51vw, 760px); }
 .feature-label {
   display: flex;
   align-items: center;
