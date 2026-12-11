@@ -47,14 +47,6 @@
       "cover": "/covers/clankers-incoming.webp",
       "poster": "/covers/clankers-incoming-tile.webp",
       "genre": "Tower defense",
-      "leaderboard": {
-        "label": "Waves cleared",
-        "mode": "sum",
-        "field": "records",
-        "items": 20,
-        "itemMaximum": 20,
-        "maximum": 400
-      },
       "addedOn": "2026-11-19",
       "landscape": "/covers/clankers-incoming-arcade.webp"
     },
@@ -66,12 +58,6 @@
       "cover": "/covers/morticulture.webp",
       "poster": "/covers/morticulture-tile.webp",
       "genre": "First-person action",
-      "leaderboard": {
-        "label": "Strongholds cleared",
-        "mode": "value",
-        "field": "cleared",
-        "maximum": 10
-      },
       "addedOn": "2026-11-22",
       "landscape": "/covers/morticulture-arcade.webp"
     },
@@ -83,12 +69,6 @@
       "cover": "/covers/ninjury.webp",
       "poster": "/covers/ninjury-tile.webp",
       "genre": "Action platformer",
-      "leaderboard": {
-        "label": "Levels cleared",
-        "mode": "count",
-        "field": "bestTimes",
-        "items": 20
-      },
       "addedOn": "2026-11-21",
       "landscape": "/covers/ninjury-arcade.webp"
     },
@@ -100,12 +80,6 @@
       "cover": "/covers/obsoleap.webp",
       "poster": "/covers/obsoleap-tile.webp",
       "genre": "Action platformer",
-      "leaderboard": {
-        "label": "Rooms cleared",
-        "mode": "value",
-        "field": "cleared",
-        "maximum": 100
-      },
       "addedOn": "2026-11-22",
       "landscape": "/covers/obsoleap-arcade.webp"
     },
@@ -117,13 +91,6 @@
       "cover": "/covers/vroompew-poster.webp",
       "poster": "/covers/vroompew-tile.webp",
       "genre": "Driving",
-      "leaderboard": {
-        "label": "Farthest distance",
-        "mode": "value",
-        "field": "bestDistance",
-        "maximum": 1000000000,
-        "suffix": " m"
-      },
       "addedOn": "2026-11-17",
       "landscape": "/covers/vroompew-arcade.webp"
     },
@@ -135,12 +102,6 @@
       "cover": "/covers/reflesh.webp",
       "poster": "/covers/reflesh-tile.webp",
       "genre": "Action platformer",
-      "leaderboard": {
-        "label": "Sites cleared",
-        "mode": "count",
-        "field": "times",
-        "items": 20
-      },
       "addedOn": "2026-11-19",
       "landscape": "/covers/reflesh-arcade.webp"
     },
@@ -152,12 +113,6 @@
       "cover": "/covers/scrap-astra.webp",
       "poster": "/covers/scrap-astra-tile.webp",
       "genre": "Space shooter",
-      "leaderboard": {
-        "label": "Lifetime score",
-        "mode": "value",
-        "field": "score",
-        "maximum": 9007199254740991
-      },
       "addedOn": "2026-11-15",
       "artwork": {
         "background": "/games/scrap-astra/art/sector-1.webp",
@@ -174,15 +129,6 @@
       "cover": "/covers/temple-topple.webp",
       "poster": "/covers/temple-topple-tile.webp",
       "genre": "Physics puzzle",
-      "leaderboard": {
-        "label": "Stars earned",
-        "mode": "sum",
-        "field": "best",
-        "items": 500,
-        "itemField": "stars",
-        "itemMaximum": 3,
-        "maximum": 1500
-      },
       "addedOn": "2026-11-19",
       "landscape": "/covers/temple-topple-arcade.webp"
     },
@@ -194,12 +140,6 @@
       "cover": "/covers/xeno-bellum-auto.webp",
       "poster": "/covers/xeno-bellum-auto-tile.webp",
       "genre": "Autobattler",
-      "leaderboard": {
-        "label": "Encounters cleared",
-        "mode": "count",
-        "field": "cleared",
-        "items": 100
-      },
       "addedOn": "2026-11-21",
       "landscape": "/covers/xeno-bellum-auto-arcade.webp"
     }

@@ -1,5 +1,4 @@
 import { gameHash, mountGame, player, unmountGame } from './player.js';
-import { setupLeaderboards, showLeaderboard } from './leaderboards.js';
 
 const $ = (selector) => document.querySelector(selector);
 const search = $('#search');
@@ -409,22 +408,19 @@ function renderView(notify = false) {
   const hash = location.hash;
   const searching = Boolean(search.value.trim());
   const personal = !playing && !searching && hash === '#my-arcade';
-  const board = !playing && !searching && /^#leaderboards(?:\/|$)/.test(hash);
   const newArrivals = !playing && !searching && hash === '#new-arrivals';
-  const home = !playing && !searching && !personal && !board && !newArrivals && !selectedGenre && hash !== '#games';
+  const home = !playing && !searching && !personal && !newArrivals && !selectedGenre && hash !== '#games';
   document.body.classList.toggle('has-spotlight', home);
   $('#my-arcade').hidden = !personal;
-  $('#leaderboards').hidden = !board;
-  showLeaderboard(board ? hash.split('/')[1] : undefined);
   $('#new-arrivals').hidden = !newArrivals;
   spotlight.hidden = !home;
-  $('#games').hidden = playing || personal || board || newArrivals;
+  $('#games').hidden = playing || personal || newArrivals;
   $('#games').classList.toggle('browse-page', !home);
   $('#genres').hidden = !home;
   $('#game-promo').hidden = !home || !promotion;
   if (home) renderContinue();
   else $('#continue-playing').hidden = true;
-  const nav = playing || searching ? '' : board ? 'scores' : personal ? 'library'
+  const nav = playing || searching ? '' : personal ? 'library'
     : newArrivals ? 'new' : hash === '#genres' || selectedGenre ? 'genres' : 'discover';
   for (const link of document.querySelectorAll('[data-nav]')) {
     if (link.dataset.nav === nav) link.setAttribute('aria-current', 'location');
@@ -484,9 +480,6 @@ function openDetails(game, trigger) {
   const date = $('#details-date');
   date.hidden = !validDate(game.addedOn);
   if (!date.hidden) date.textContent = 'Added ' + dateFormat.format(new Date(game.addedOn + 'T00:00:00Z'));
-  const scores = $('#details-scores');
-  scores.href = '#leaderboards/' + game.slug;
-  scores.hidden = !game.leaderboard;
   linkGame($('#details-play'), game);
   $('#details-share').dataset.share = game.slug;
   updateSaveButton($('#details-save'), game, readShelf('saved').includes(game.slug));
@@ -632,9 +625,7 @@ details.addEventListener('close', () => {
   detailsOrigin = null;
   scheduleFeature();
 });
-$('#details-scores').addEventListener('click', () => details.close());
 $('#share-close').addEventListener('click', () => $('#share-dialog').close());
-$('#account-dialog').addEventListener('close', scheduleFeature);
 
 $('#search-open').addEventListener('click', openSearch);
 $('#search-close').addEventListener('click', closeSearch);
@@ -781,7 +772,6 @@ try {
   setupSpotlight(catalog.spotlights);
   setupGenres();
   setupPromotion(catalog.promotion);
-  setupLeaderboards([...games.values()]);
   catalogReady = true;
 } catch {
   $('#catalog-error').hidden = false;

@@ -1,11 +1,9 @@
 import { attachSaveHost } from './arcade-saves.js';
-import { makeAccountSaveProvider } from './arcade-account.js';
 
 export const player = document.querySelector('#game-player');
 const mount = player.querySelector('#player-mount');
 const sizeButton = player.querySelector('#player-size');
 const shareButton = player.querySelector('#player-share');
-const scoresLink = player.querySelector('#player-leaderboard');
 const shareField = player.querySelector('#player-share-field');
 const feedback = player.querySelector('#player-feedback');
 const loader = player.querySelector('#player-loader');
@@ -46,7 +44,7 @@ function setExpanded(expanded) {
   player.classList.toggle('is-expanded', expanded);
   document.body.classList.toggle('player-expanded', expanded);
   for (const other of document.querySelectorAll(
-    '.masthead, .arcade-sidebar, .footer, .skip-link, .arcade-main > :not(#game-player)',
+    '.masthead, .footer, .skip-link, .arcade-main > :not(#game-player)',
   )) {
     other.inert = expanded;
   }
@@ -125,7 +123,7 @@ function loadGameFrame() {
   // Only the arcade toolbar requests fullscreen.
   frame.allow = "fullscreen 'none'";
   frame.src = '/games/' + playing.slug + '/';
-  detachSaveHost = attachSaveHost(frame, playing.slug, makeAccountSaveProvider);
+  detachSaveHost = attachSaveHost(frame, playing.slug);
   feedback.hidden = false;
   loader.hidden = false;
   retry.hidden = true;
@@ -182,8 +180,6 @@ export function mountGame(game) {
   if (playing === game) return;
   unmountGame();
   playing = game;
-  scoresLink.hidden = !game.leaderboard;
-  scoresLink.href = '#leaderboards/' + game.slug;
   player.querySelector('#player-title').textContent = game.title;
   document.title = game.title + ' · Aumora Studios Games';
   player.hidden = false;

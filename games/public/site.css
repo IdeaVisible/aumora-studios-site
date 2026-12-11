@@ -141,7 +141,7 @@ h1, h2, h3 { line-height: 1.12; }
   box-shadow: 0 0 10px #f4ba885f;
 }
 .masthead-actions { justify-self: end; gap: 10px; }
-.icon-action, .action, .account-trigger, .player-control, .text-control {
+.icon-action, .action, .studio-link, .player-control, .text-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -185,7 +185,7 @@ h1, h2, h3 { line-height: 1.12; }
   border-color: #b9d4ff91;
   background: #e8f0ff1b;
 }
-.account-trigger {
+.studio-link {
   height: 40px;
   padding: 0 18px;
   border-radius: 80px;
@@ -194,10 +194,7 @@ h1, h2, h3 { line-height: 1.12; }
   background: #263a5f82;
   box-shadow: inset 0 1px 8px #b9d4ff21;
 }
-.account-trigger:hover { border-color: #b9d4ff82; background: #334d77; }
-.account-trigger img { display: none; }
-.account-trigger[data-signed-in='true'] { padding-inline-start: 5px; }
-.account-trigger[data-signed-in='true'] img { display: block; width: 28px; height: 28px; }
+.studio-link:hover { border-color: #b9d4ff82; background: #334d77; }
 .menu-open { display: none; }
 .search-box, .mobile-nav {
   position: absolute;
@@ -652,7 +649,7 @@ h1, h2, h3 { line-height: 1.12; }
 .library-intro { margin-bottom: 24px; }
 .library-intro p { margin-top: 8px; color: var(--muted); }
 .library-shelf + .library-shelf { margin-top: 30px; }
-.empty-state, .notice, .leaderboard-panel {
+.empty-state, .notice {
   padding: clamp(16px, 3vw, 30px);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -762,7 +759,7 @@ h1, h2, h3 { line-height: 1.12; }
 @media (max-width: 365px) {
   :root { --gutter: 13px; }
   .wordmark img { width: 43px; }
-  .account-trigger { padding-inline: 9px; }
+  .studio-link { padding-inline: 9px; }
   .masthead-actions .icon-action { width: 36px; height: 36px; }
   .feature-label { margin-bottom: 6px; }
   .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -770,7 +767,7 @@ h1, h2, h3 { line-height: 1.12; }
   .genre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.details-dialog, .account-dialog {
+.details-dialog, .share-dialog {
   padding: 0;
   max-height: calc(100dvh - 34px);
   color: var(--ice);
@@ -780,7 +777,7 @@ h1, h2, h3 { line-height: 1.12; }
   box-shadow: 0 29px 105px #020714b8;
 }
 .details-dialog { width: min(720px, calc(100% - 32px)); }
-.details-dialog::backdrop, .account-dialog::backdrop {
+.details-dialog::backdrop, .share-dialog::backdrop {
   background: #030713bb;
   backdrop-filter: blur(7px);
 }
@@ -813,17 +810,20 @@ h1, h2, h3 { line-height: 1.12; }
 .details-date { margin-top: 7px; color: var(--muted); font-size: .82rem; }
 body:has(dialog[open]) { overflow-y: hidden; }
 
-.account-dialog {
+.share-dialog {
   width: min(495px, calc(100% - 32px));
   padding: 23px;
 }
-.account-heading, .account-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
-.account-heading { justify-content: space-between; margin-bottom: 12px; }
-.account-heading h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 800; }
-.account-dialog p { margin-block: 8px; }
-.account-dialog form { display: grid; gap: 8px; margin-block: 13px; }
-.account-dialog label, .leaderboard-panel label { font-size: .88rem; font-weight: 750; }
-.account-dialog input:not([type='checkbox']), .leaderboard-panel :is(input, select), #player-url {
+.share-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.share-heading h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 800; }
+.share-dialog label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 750; }
+.share-dialog input, #player-url {
   min-height: 41px;
   min-width: 0;
   padding: 7px 10px;
@@ -831,23 +831,7 @@ body:has(dialog[open]) { overflow-y: hidden; }
   border-radius: 7px;
   background: #080d14;
 }
-.account-dialog input:not([type='checkbox']) { width: 100%; }
-.account-dialog .account-import {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  margin-block: 12px;
-}
-.account-dialog .account-actions { margin-top: 4px; }
-
-.leaderboard-panel { max-width: 900px; }
-.leaderboard-header, .leaderboard-controls form { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; }
-.leaderboard-scroll { margin-top: 13px; overflow-x: auto; }
-.score-table { min-width: 100%; border-collapse: collapse; text-align: left; }
-.score-table :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--line); }
-.score-table :is(th, td):last-child { text-align: right; }
-.score-table .my-score { color: var(--blue); }
-#leaderboard-status { margin-block: 12px; color: var(--muted); }
+.share-dialog input { width: 100%; }
 
 .game-player {
   --player-margin: clamp(8px, 2vw, 30px);
@@ -927,10 +911,8 @@ body.player-expanded { overflow: hidden; }
   .player-control { padding-inline: 8px; }
   .player-close { padding: 0; }
   .player-screen { height: max(390px, calc(100svh - var(--header) - 117px)); }
-  .player-actions #player-leaderboard span,
   .player-actions #player-save span,
   .player-actions #player-share span { position: absolute; clip-path: inset(50%); }
-  .player-actions #player-leaderboard,
   .player-actions #player-save,
   .player-actions #player-share { width: 38px; padding: 0; }
 }
