@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "mkdir -p .studio-output && cp -R assets .studio-output/ && cp *.html app-ads.txt .studio-output/",
+  "buildCommand": "mkdir -p .studio-output && cp -R assets adconfigs .studio-output/ && cp *.html app-ads.txt .studio-output/",
   "installCommand": "",
   "outputDirectory": ".studio-output",
   "redirects": [
